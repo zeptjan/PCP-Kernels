@@ -2,7 +2,16 @@
 
 By **zeptjan**
 
-**Research edition 1.3.2 · Stages 1–5 · Draft for independent review**
+**Research edition 1.3.3 · Stages 1–5 · Draft for independent review**
+
+## Licensing
+
+Copyright © 2026 zeptjan. Each licence applies to the original material specified below.
+
+- The Lean proofs, Python checks and supporting code in [Lean](Lean/) and [Checks](Checks/) are available under the [MIT License](LICENSE-MIT). Keep the copyright and permission notices when sharing copies or substantial portions of the software.
+- The [main paper](Kernels.pdf), [companion note](SinkChoice.pdf), original diagrams and their [LaTeX sources](Paper/) are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([full text](LICENSE-CC-BY-4.0)). Credit **zeptjan**, link to the licence and indicate any changes. Retain the supplied notices and a link to the source where reasonably practicable.
+
+Third-party material remains subject to its own terms.
 
 ## Contributors and AI assistance
 
