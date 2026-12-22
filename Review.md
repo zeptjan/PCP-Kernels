@@ -1,4 +1,4 @@
-# Preprint review · Edition 1.3.1
+# Preprint review · Edition 1.3.2
 
 This is a reproducibility and literature check, performed with AI assistance. It does not establish historical priority or constitute peer review.
 

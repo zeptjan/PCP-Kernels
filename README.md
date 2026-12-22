@@ -1,10 +1,12 @@
 # Kernels by properly coloured paths
 
-**Research edition 1.3.1 · Stages 1–5 · Draft for independent review**
+By **zeptjan**
+
+**Research edition 1.3.2 · Stages 1–5 · Draft for independent review**
 
 ## Contributors and AI assistance
 
-The researcher directed the project, ran experiments and tested the proposed arguments. **Qwen** supplied two working constructions for Stage 4 and contributed to the two-colour argument in Stage 5. **ChatGPT (Astra)** corrected the counts, found smaller constructions, repaired gaps in the proofs and formalised the main results in Lean 4. **GPT-OSS** suggested revisiting the earlier bound of eleven.
+**zeptjan** directed the project, ran experiments and tested the proposed arguments. **Qwen** supplied two working constructions for Stage 4 and contributed to the two-colour argument in Stage 5. **ChatGPT (Astra)** corrected the counts, found smaller constructions, repaired gaps in the proofs and formalised the main results in Lean 4. **GPT-OSS** suggested revisiting the earlier bound of eleven.
 
 [Full contribution record](CONTRIBUTORS.md) · [Lean verification](Evidence/axioms.txt)
 
