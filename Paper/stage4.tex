@@ -1,0 +1,138 @@
+\ttl{Which cycle lengths can we realise?}
+\textit{We prescribe five totals on the ten-vertex graph of Stage 2. A chain of length one keeps its original arc.}
+
+\call{\textbf{Exact answer.} With unchanged arcs allowed, the five directed triangles can independently be given any lengths in $\{3,5,6,7,\ldots\}$. Requiring every replacement chain to have length at least three gives the range $\{9,10,11,\ldots\}$. In either case the construction below is bipartite exactly when every target is even.}
+
+\sub{The target is the total around the triangle}
+Using the requested totals as lengths of individual arcs, while leaving two length-four chains on each triangle adds eight to each target. To see the difference, consider the first triangle $0\to4\to9\to0$ with target six.
+
+\begin{center}
+\begin{tikzpicture}[pt/.style={circle,draw=ink,fill=white,thick,minimum size=7mm,font=\sffamily\small},arr/.style={-{Stealth[length=2.4mm]},line width=1pt}]
+\foreach \shift/\a/\b/\total/\name in {0/6/4/14/Overshoot,7.3/4/1/6/Exact}{
+\begin{scope}[xshift=\shift cm]
+\node[pt] (a) at (0,0) {0};
+\node[pt] (b) at (2.1,2) {4};
+\node[pt] (c) at (4.2,0) {9};
+\draw[arr,clrB] (a) --node[above left]{\bfseries\a} (b);
+\draw[arr,clrC] (b) --node[above right]{\bfseries\b} (c);
+\draw[arr,clrA] (c) --node[below]{\bfseries\b} (a);
+\node at (2.1,-.95) {\sffamily\name\quad $\a+\b+\b=\total$};
+\end{scope}}
+\end{tikzpicture}
+
+{\footnotesize\color{grey}Arrow labels are chain lengths. The small circles are original vertices.}
+\end{center}
+
+\sub{Two assignments of cycle lengths}
+Write $ij$ for $i\to j$. Give arc $96$ length four in both examples. All other arcs outside the five designated ones have length one. The designated arc of each triangle takes length $T-2$ for its own target $T$.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Triangle & Designated arc & Mixed targets & Even targets \\\midrule
+$049$ & $04$ & $4+1+1=6$ & $4+1+1=6$\\
+$073$ & $07$ & $5+1+1=7$ & $6+1+1=8$\\
+$183$ & $18$ & $6+1+1=8$ & $8+1+1=10$\\
+$053$ & $05$ & $7+1+1=9$ & $10+1+1=12$\\
+$253$ & $25$ & $8+1+1=10$ & $12+1+1=14$\\\bottomrule
+\end{tabular*}
+\end{center}
+The last triangle is $25,53,32$. The mixed graph has 66 vertices and 73 arcs. The even graph has 86 vertices and 93 arcs. Both have three arc colours, only proper directed cycles and no PCP-kernel.
+
+\vfill
+{\small\color{grey}These two assignments make the target sums easy to check. The size argument on the following pages uses shared arcs to shorten both examples.}
+\newpage
+\ttl{The proof and its limits}
+\sub{1\quad Which chain lengths work?}
+Each original arc of colour $c$ is replaced by a private directed chain. Its colour word starts and ends with $c$ and changes at every turn. Each internal vertex has an exit matching its incoming colour to its own new sink. A single arc works unchanged. Two arcs would force $c,c$, so length two is impossible. For odd lengths, alternate $c,d$ and finish at $c$. For even lengths at least four, start with $c,d,f,c$ and append pairs $d,c$ as needed, using three distinct colours.
+
+\sub{2\quad Why the bounds are exact}
+The seed's five directed cycles are triangles. No directed cycle enters a sink. Every expanded cycle contracts to an original triangle and therefore has length equal to a sum of three permissible chain lengths. Such a sum is at least three and cannot be four, since four requires $1+1+2$ in some order. If each chain has at least three arcs, the sum is at least nine.
+
+Conversely, every designated arc in the table belongs to just one triangle. With unchanged arcs allowed, put length one on the two remaining arcs of each triangle and length $T-2$ on the designated arc. This works for $T=3$ and all $T\ge5$. Under the stricter rule, put length three on the two remaining arcs and $T-6$ on the designated arc. This works for all $T\ge9$. These assignments agree wherever triangles share arcs. Use the same default on arcs outside the triangles, except for $96$, which always receives length four. Stage 3 now gives the kernel correspondence and proper colouring of all cycles.
+
+\sub{3\quad Checking the entire bipartition}
+An odd target forbids bipartiteness. If every target is even, give the original vertices the following sides.
+\[
+ B_0=\{3,6,9\},\qquad B_1=\{0,1,2,4,5,7,8\}.
+\]
+The five designated arcs and $96$ have endpoints on the same side and even lengths. The other eleven arcs cross sides and have odd lengths. Alternate along each chain and put each private sink opposite its parent. This checks all 17 arcs. In particular, $96$ is outside all directed cycles, but its parity matters. Leaving it odd would make the undirected cycle $0,9,6,7,0$ have odd total length.
+
+\sub{4\quad Why a threshold of eleven also works}
+With default length four and designated length $T-8$, the condition $T\ge11$ ensures that every chain has at least three arcs. The smaller defaults above explain why that sufficient threshold can be lowered. The parity assignment for the all-even case here simply gives every old vertex the same bit.
+\newpage
+\ttl{How small can the two graphs be?}
+\textit{Here each total belongs to a specific triangle. The order matters. The result applies to the ten-vertex seed and its chain-and-sink transformation.}
+
+\call{\textbf{Minimum sizes.} For targets $(6,7,8,9,10)$ the minimum is \textbf{48 vertices and 55 arcs}. For $(6,8,10,12,14)$ the minimum is \textbf{62 vertices and 69 arcs}, even when we require a bipartite graph. Both examples have three colours, properly coloured directed cycles and no PCP-kernel.}
+
+\sub{Count four triangles first}
+The five triangles in order are $049,073,183,053,253$, with a return to the first vertex understood. Set aside the fourth, $053$. The other four share some vertices but no arrows. Below, labels on the arrows give chain lengths in the smaller bipartite example. A repeated vertex number denotes the same vertex in the original graph.
+\begin{center}
+\begin{tikzpicture}[pt/.style={circle,draw=ink,fill=white,thick,minimum size=6mm,inner sep=0pt,font=\sffamily\small},arr/.style={-{Stealth[length=2.1mm]},line width=1pt}]
+\foreach \xx/\u/\v/\w/\p/\q/\r/\name/\tot in {0/0/4/9/1/4/1/1/6,4/0/7/3/1/4/3/2/8,8/1/8/3/3/4/3/3/10,12/2/5/3/3/8/3/5/14}{
+\begin{scope}[xshift=\xx cm]
+\node[pt] (a) at (0,0) {\u};
+\node[pt] (b) at (1.38,1.9) {\v};
+\node[pt] (c) at (2.76,0) {\w};
+\draw[arr,accent] (a)--node[above left]{\bfseries\p}(b);
+\draw[arr,accent] (b)--node[above right]{\bfseries\q}(c);
+\draw[arr,accent] (c)--node[above]{\bfseries\r}(a);
+\node at (1.38,-.7) {$C_{\name}$\quad\textsf{\tot\ steps}};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+Together they account for 12 of the 17 arrows. The remaining five are $05,56,76,86,96$. Each costs at least one step. Write $S$ for the total length of all 17 chains. For any assignment with ordered totals $T_1,\ldots,T_5$,
+\[
+  S=T_1+T_2+T_3+T_5+L_{05}+L_{56}+L_{76}+L_{86}+L_{96}
+    \ \ge\ T_1+T_2+T_3+T_5+5.
+\]
+The fourth triangle uses the two existing arrows $53$ and $30$ and the remaining arrow $05$. Its total still has to be correct. For the drawing above we get $1+8+3=12$ while keeping all five remaining arrows at length one. The next page gives both complete assignments.
+
+\sub{Turn the length bound into a size bound}
+Each step beyond the first on an arrow adds one internal vertex and one private sink. It also adds one more chain arc and one sink arc. Starting from 10 vertices and 17 arcs, we obtain
+\[
+ |V'|=10+2(S-17),\qquad |E'|=17+2(S-17).
+\]
+The two lower bounds for $S$ are $6+7+8+10+5=36$ and $6+8+10+14+5=43$. Substitution gives the stated minima once the examples attain them. Other targets might force one or more of the five remaining arrows to grow.
+\newpage
+\ttl{Constructions and verification}
+The original colours are numbered 0, 1, 2. Each replacement starts and ends with the original colour, changes colour at every turn, and gives each internal vertex a private sink with an exit matching the incoming colour. A length of one keeps the arrow unchanged. The transfer theorems of Stage 3 apply to all four columns below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Mixed targets A} & \multicolumn{2}{c}{Even targets B}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Arrow & Colour & Qwen & Minimum & Qwen & Minimum\\
+\midrule
+04&1&1&1&1&1\\
+05&0&3&1&4&1\\
+07&1&1&1&1&1\\
+18&0&1&1&1&3\\
+25&2&3&1&4&3\\
+30&2&3&3&4&3\\
+31&1&4&4&8&3\\
+32&0&4&4&6&3\\
+49&2&1&1&1&4\\
+53&1&3&5&4&8\\
+56&2&1&1&4&1\\
+73&0&3&3&3&4\\
+76&1&1&1&1&1\\
+83&2&3&3&1&4\\
+86&0&1&1&1&1\\
+90&0&4&4&4&1\\
+96&2&1&1&4&1\\
+\midrule
+Total length&&38&36&52&43\\
+Vertices&&52&\textbf{48}&80&\textbf{62}\\
+Arcs&&59&\textbf{55}&87&\textbf{69}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Checking the bipartition}
+In original vertex order $0,\ldots,9$, use \texttt{0000100110} for Qwen's B and \texttt{0001110111} for minimum B. Equal bits occur exactly at the ends of even chains. Alternate along the chains and put each sink opposite its parent. For A, the directed cycle of length seven rules out bipartiteness. As a check on the distinction, changing $96$ alone from one to four in minimum B keeps every directed total but creates an undirected cycle of length seven along $0,9,6,7,0$.
+
+\sub{Scope and credit}
+Qwen supplied the two comparison assignments. The minimum columns attain the lower bounds on the preceding page. The bounds concern this seed, the stated order of targets and one sink per internal vertex. They impose no lower bound on unrelated graphs.

@@ -1,0 +1,44 @@
+\ttl{How to check the proofs}
+The companion archive contains the full Lean source, six certificates, supplementary Python checks and the \LaTeX{} sources. To check all stages, open the \code{Lean} directory with Lean 4.26.0 available and run \code{lake build}. Then run \code{lake env lean Verify.lean} to audit 69 declarations, including seven from \code{SinkChoice}.
+
+\sub{Stage 1 \quad Minimum order}
+\code{CorePCP} and \code{Meaning} connect Boolean tests to the list definitions of simple paths, cycles and kernels. \code{Encode}, \code{Sound} and \code{Symmetry} show that a smaller counterexample would satisfy a formula after relabelling. \code{Certificates} checks the LRAT proofs of unsatisfiability. In \code{Results}, see \code{minimum\_seven}, \code{three\_on\_eight} and \code{three\_without\_digons}. The ten-vertex data in Stages 1 and 2 agree by definitional equality, checked in \code{AllStages}.
+
+\sub{Stage 2 \quad Uniform subdivision}
+\code{Stretch} proves \code{reach\_transfer}, \code{forced} and \code{kernel\_transfer}. \code{Cycles} proves \code{cycle\_lengths}, \code{good\_transfer} and \code{bipartite}. \code{Family} proves \code{family} and \code{arbitrarily\_large}. \code{OtherRule} checks the directed three-colour transition example. The embedding, undirected girth and degree estimates are written arguments.
+
+\sub{Stage 3 \quad Variable lengths}
+In \code{Variable}, each parameter $m(u,v)$ counts interior vertices, so $L=m+1$. See \code{plan\_iff}, \code{kernel\_bijection}, \code{cycle\_lengths} and \code{bipartite\_iff}. The bit criterion is formal. The equivalent spanning-forest formulation is written. \code{Applications} proves \code{binary\_word} and both versions of \code{good\_iff}. \code{ChainParity} checks the local vertex bits.
+
+\sub{Stage 4 \quad Targets and counts}
+\code{Five} gives the length-four default. In \code{Short}, see \code{seed\_bound}, \code{flexible\_targets} and \code{strict\_targets}. In \code{Size}, see \code{both\_bounds}, \code{optimalA}, \code{optimalB}, \code{submittedA} and \code{submittedB}. These verify the two ordered examples and their exact sizes within the specified construction.
+
+\sub{Stage 5 \quad Existence and comparison}
+\code{Selection.two} proves the relation lemma. \code{Parity} and \code{TwoColour} prove the component result \code{local\_boundary}, the restricted version, \code{theoremA}, \code{theoremB} and \code{sharp}. \code{Comparison} proves the obstruction for [5, Corollary 2.3] and checks both examples. The other partition tests have written proofs and exhaustive Python checks. \code{PiReduction} checks the local reduction on p.~21. The global argument on p.~22 and runtime analysis are written.
+
+\call{\small\textbf{Trust boundary.} The Stage 1 lower bound uses \code{native\_decide} for certificate computations and so trusts Lean's compiler. The build log reports \code{Lean.ofReduceBool} and \code{Lean.trustCompiler}. The solver's output is checked against the formula. The remaining principal results use at most the standard axioms of propositional extensionality, classical choice and quotient soundness.}
+\newpage
+\pdfbookmark[0]{Sources and contributions}{bibliography}
+\ttl{Sources and contributions}
+\sub{Relation to earlier work}
+The starting conjecture is [1]. The seven-vertex counterexample is due to [4]. Our Stage 1 result about seven vertices is the matching lower bound. The eight- and ten-vertex constructions address the number of colours and the two-cycle restriction. The two minima are separate. The seven-vertex example in [4] uses four colours, and our smallest displayed three-colour example has eight vertices.
+
+The private sink has a clear precedent in [6]. Stages 2--4 use it with repeated-colour exits to control lengths. The component theorem follows by applying [8, 9] after changing colours and selecting paths. Theorem A also follows from [3]. The comparisons with [5] concern its direct hypotheses on the full path family.
+
+\sub{Research and verification}
+The researcher directed the work and ran experiments. Qwen supplied two Stage 4 constructions and helped develop the Stage 5 parity argument. ChatGPT (called Astra in this project) corrected the counts, improved the constructions, repaired proof gaps and formalised the main results in Lean 4. GPT-OSS suggested revisiting the bound of eleven. The draft has not undergone independent peer review.
+
+\sub{References}
+\begingroup\small
+\input{references}
+[6] G. Ben\'itez-Bobadilla, H. Galeana-S\'anchez and C. Hern\'andez-Cruz.
+\href{https://doi.org/10.7151/dmgt.2459}{Panchromatic patterns by paths}. Discuss. Math. Graph Theory 44 (2024), 519--537. See Theorems 11 and 15, Figure 6 and Problem 17 in the journal version.
+
+[7] A. Georgakopoulos and P. Spr\"ussel. \href{https://arxiv.org/abs/0904.1967}{On 3-coloured tournaments}. arXiv:0904.1967v2 (2009). See Conjecture 1.2. 
+ 
+[8] H. Galeana-S\'anchez and J. J. Montellano-Ballesteros. \href{https://doi.org/10.1007/s00373-014-1499-9}{$\Pi$-Kernels in Digraphs}. Graphs Combin. 31 (2015), 2207--2214. Public abstract consulted. The two-class result is cited through [9, Theorem 2].
+
+[9] H. Galeana-S\'anchez and J. J. Montellano-Ballesteros. \href{https://doi.org/10.1016/j.disc.2017.01.008}{A Richardson's theorem version for $\Pi$-kernels}. Discrete Math. 340 (2017), 984--987. See Theorems 2--4 and Corollary 1.
+\endgroup
+\vfill
+{\small\sffamily\color{grey}Companion files \enspace / \enspace Lean sources, LRAT certificates, Python checks, build logs and paper sources}

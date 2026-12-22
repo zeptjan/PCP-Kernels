@@ -1,0 +1,75 @@
+\ttl{Which graphs always have kernels?}
+\textit{Three substantial questions remain beyond this work. We distinguish a proved implication from the step each problem still needs. The citations identify the published questions. Their latest status should be checked before any priority claim.}
+
+\sub{The universal colouring problem}
+Forget the colours but keep the arrows. Which finite digraphs admit a PCP-kernel for \emph{every} assignment of colours to the arrows? This structural classification, discussed in [4, Section 6], asks for a guarantee about all colourings of the same graph.
+
+Write $\mathcal D_k$ for graphs where every colouring with at most $k$ colours has a PCP-kernel. Let $\mathcal D_*$ require the same for every finite palette. The first distinction to understand is where the guarantee changes as the palette grows.
+
+\call{\textbf{Separation.} For any bound $g$, some bipartite digraph of directed girth greater than $g$ belongs to $\mathcal D_2$ and lies outside $\mathcal D_3$. Its failing colouring even makes every directed cycle properly coloured.}
+
+\textit{Proof.} Choose an even $L\ge4$ with $3L>g$ and take the uncoloured arrows of the Stage 2 construction. A bipartition forces every directed cycle to have even length because each step switches sides. This holds independently of the colours. Apply Theorem B to every colouring with at most two colours. For a failing three-colouring use the Stage 2 words. Their kernel bijection would send any kernel back to one of the ten-vertex seed, which has none. \hfill$\square$
+
+\sub{How this narrows a classification}
+The examples can simultaneously be planar, have maximum degree six and have maximum average degree arbitrarily close to two. Thus even combining these restrictions with large girth leaves an obstruction. Any proposed sufficient condition based on those parameters alone must account for this family.
+
+There is a reusable test for graph classes. Suppose a class contains every graph obtained by subdividing its arcs and attaching one pendant sink to each new vertex. A single failing colouring in the class produces a family of failures there by Stage 3. The converse inference needs care. A colouring of a large graph may fail to meet the endpoint and exit conditions needed for contraction.
+
+\sub{The missing implication}
+To turn this method into a classification one needs a structural reason that \emph{arbitrary} bad colourings admit a reduction, or a way to prove existence on the graphs left over. The present theorem controls the colourings constructed by the expansion. It does not give that structural reason.
+
+\vfill
+{\small\color{grey}Lean checks the separation in \code{Stretch.Applications.separates}. The embedding and density refinements use the written proof in Stage 2.}
+\newpage
+\ttl{A single target in a tournament}
+\textit{The three-colour tournament conjecture of Sands, Sauer and Woodrow [2, 7].}
+
+A finite nonempty tournament has exactly one arrow between each pair of distinct vertices. Colour every arrow red, blue or green. A rainbow directed triangle goes around a directed cycle of length three using all three colours.
+
+\call{\textbf{Conjecture.} If there is no rainbow directed triangle, is there one vertex $z$ that every other vertex can reach along a path of just one colour? Each starting vertex may use a different colour. Reversing all arrows gives the formulation in [7, Conjecture 1.2].}
+
+\sub{What the Stage 5 selection lemma gives}
+Even without the triangle hypothesis, choose any colour, say green, in advance. There is a common target $z$ reachable from every vertex using a red or blue segment followed by a green segment. Either segment may be empty.
+
+\begin{center}
+\begin{tikzpicture}[pt/.style={circle,draw=ink,fill=white,minimum size=8mm,thick},arr/.style={-{Stealth[length=2.6mm]},line width=1.3pt}]
+\node[pt](x) at (0,0){$x$};\node[pt,fill=fog](y) at (5.6,0){$y$};\node[pt,fill=fog](z) at (11.2,0){$z$};
+\draw[arr,clrB](x)--node[above]{red or blue}(y);
+\draw[arr,clrA](y)--node[above]{green}(z);
+\node[below=2pt,font=\small\sffamily] at (5.6,-.42){selected set $K$};
+\end{tikzpicture}
+\end{center}
+\textit{Proof.} Form the red and blue reachability relations on the whole tournament, allowing zero steps. Each is transitive by concatenation and removal of repeated stretches. Use the Stage 5 lemma to select a set $K$ independent for both relations and absorbing every outsider by one of them. A nonempty tournament gives a nonempty $K$.
+
+Every arrow between vertices of $K$ is green by independence. The tournament on $K$ has a strongly connected component with no outgoing arrows to other components. Every vertex outside that component in $K$ points into it, by completeness. Choose any $z$ in that component. All of $K$ can reach $z$ in green. Join the two segments and erase repetitions. Erasing a segment cannot increase the number of colour changes. \hfill$\square$
+
+\sub{What a counterexample would have to do}
+If $x$ cannot reach this $z$ in one colour, both pieces must be nonempty. Then $x$ lies outside $K$ and $y\ne z$. The direct arrow must be $z\to x$. It cannot have the first piece's colour, since following it by that piece would join distinct members $z,y$ of $K$ in red or blue. This restriction must hold for each choice of the final colour.
+
+In [9, Corollary 1, p.~987] a sufficient test uses the closure, which adds a labelled arrow for each monochromatic reach. Any counterexample must contain a rainbow directed triangle there with fewer than two reversible arrows. At least one labelled step of this triangle must need a path longer than one arc. Otherwise the original tournament already has a rainbow triangle. The missing step is to rule out every failure under the original triangle condition.
+
+\vfill
+{\small\color{grey}\code{Stretch.Applications.two\_pieces} checks the abstract relation lemma. The tournament interpretation and the last restriction are written deductions.}
+\newpage
+\ttl{The panchromatic pattern problem}
+\textit{Problem 17 of Ben\'itez-Bobadilla, Galeana-S\'anchez and Hern\'andez-Cruz [6].}
+
+\call{\textbf{The $F_1$ question.} Allow all consecutive pairs of red, green and blue except blue followed by green. Does every finite loopless arc-coloured multidigraph have a kernel using simple directed paths obeying this rule?}
+
+A pattern specifies which colours may follow which. It is panchromatic by paths if every digraph coloured with it has such a kernel. A negative answer for $F_1$ would complete the general classification by [6, Theorem 15 and the discussion of Problem 17]. Theorem 11 of that paper shows that it suffices to consider digraphs without parallel arcs.
+
+\sub{How to narrow a counterexample search}
+For this rule a kernel using \emph{walks} always exists, by the result of Arpin and Linek discussed in [6, Section 6]. Let $K$ be such a kernel. It is automatically independent for simple paths, because every simple path is a walk. If no path kernel exists, some $x$ outside $K$ therefore has no allowed simple path into $K$ even though it has an allowed walk to a vertex $y$ of $K$.
+
+Choose a shortest allowed walk from this $x$ to $y$. Neither endpoint can repeat, since one could trim the walk. There must be an internal repetition. Removing the portion between any two visits to the same vertex must expose the single forbidden turn. Thus the first visit is entered in blue and the second is left in green. No vertex occurs three times. Applying the argument to visits one and two, then two and three, would force a forbidden turn at the middle visit. With $n$ vertices there are at most $2+2(n-2)$ visits, or $2n-3$ arcs.
+
+\sub{A necessary cycle containing red}
+Choose a repeated pair with the smallest gap. Its intervening detour is a simple directed cycle. Its first arc cannot be green, because it follows blue. Its last arc cannot be blue, because green follows it. Without red the detour would therefore start blue and end green. Its first green arc would have to follow blue, which is impossible. This proves that a red arc occurs on the detour. We impose no condition on the closing turn of this cycle.
+
+\textbf{Corollary.} If no red arc lies on a directed cycle, every walk kernel for $F_1$ is already a path kernel. Indeed any failure of absorption would produce exactly the cycle just proved necessary.
+
+\sub{What remains}
+A Stage 1 search could require this witness, explicitly encode the three colours and forbid only the blue-to-green turn. An equality test alone cannot encode the direction of that rule. Equal-colour exits in Stage 2 also cease to be blocked here. Finding such a detour alone cannot rule out an alternative simple path. To refute the conjecture one must exclude \emph{every} candidate path kernel.
+
+\vfill
+{\small\color{grey}\code{Stretch.Applications.red\_required} verifies the red-arc implication for the intervening walk. The shortest-walk reduction is written. This is a search restriction, with no claim of an exhaustive search for $F_1$.}

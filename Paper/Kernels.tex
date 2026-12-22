@@ -1,0 +1,58 @@
+\input{style}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\pdfbookmark[0]{Overview}{overview}
+{\sffamily\bfseries\color{accent} GRAPH THEORY \quad / \quad STAGES 1--5\hfill RESEARCH EDITION 1.3.1}
+\vspace{18pt}
+
+{\sffamily\bfseries\fontsize{33}{36}\selectfont Kernels by properly\\coloured paths\par}
+\vspace{4pt}
+{\large\sffamily\color{grey}Small counterexamples, subdivisions and the two-colour boundary\par}
+
+\begin{center}
+\begin{tikzpicture}[pt/.style={circle,draw=ink,fill=white,thick,minimum size=8mm,font=\sffamily\bfseries},arr/.style={-{Stealth[length=2.7mm]},line width=1.4pt}]
+\node[pt] (a) at (0,0) {$u$}; \node[pt] (b) at (2.3,0) {$v$};
+\draw[arr,clrA] (a)--node[above] {$c$}(b);
+\node at (3.7,0) {\Large$\Longrightarrow$};
+\node[pt] (p0) at (5.1,0) {$u$}; \node[pt] (p4) at (14.3,0) {$v$};
+\foreach \i in {1,2,3}{
+\node[pt] (p\i) at (5.1+2.3*\i,0) {$x_\i$};
+\node[pt,fill=fog,draw=accent] (s\i) at (5.1+2.3*\i,-1.6) {$s_\i$};}
+\foreach \i/\j/\col/\lettr in {0/1/clrA/c,1/2/clrB/d,2/3/clrC/e,3/4/clrA/c}
+\draw[arr,\col] (p\i)--node[above] {$\lettr$}(p\j);
+\foreach \i/\col/\lettr in {1/clrA/c,2/clrB/d,3/clrC/e}
+\draw[arr,\col] (p\i)--node[right] {$\lettr$}(s\i);
+\node[anchor=west,align=left,font=\small\sffamily,text=grey] at (-.43,-1.47) {Each exit repeats the incoming\\colour. A path arriving from $u$\\cannot take that exit.};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Abstract.} A kernel is a set whose members cannot reach each other and which every outsider can reach. We require simple directed paths that change colour at each step. Even when every directed cycle changes colour at every turn, a kernel can fail to exist. We prove that the seven-vertex counterexample of Hughes is smallest possible. By replacing arcs with chains we obtain bipartite examples with arbitrarily long cycles and control the exact lengths of five cycles. Using a reduction to earlier path-kernel criteria, we prove existence when every directed cycle is even and each strongly connected component uses at most two internal colours.
+
+\sub{Reading guide}
+\newcommand{\guide}[3]{\hyperref[#1]{\textbf{#2}}\quad #3\hfill\pageref{#1}\par}
+\guide{s1}{Stage 1}{The seven-vertex minimum and the three-colour examples}
+\guide{s2}{Stage 2}{Private sinks and a family with unbounded girth}
+\guide{s3}{Stage 3}{Variable lengths and the bipartition test}
+\guide{s4}{Stage 4}{Prescribed cycle lengths and minimum sizes on one seed}
+\guide{s5}{Stage 5}{Two colours per component and comparison with prior criteria}
+\guide{problems}{Major problems}{Classification, tournaments and the pattern $F_1$}
+\guide{proofs}{Verification}{Lean theorem guide, proof scope and references}
+\vfill
+{\small\sffamily\color{grey}AI-assisted research draft for independent review \hfill Lean 4.26.0 \enspace / \enspace Python 3}
+\partstart{STAGE 1}{Stage 1. Minimum order and examples}{s1}
+\input{stage1}
+\partstart{STAGE 2}{Stage 2. Uniform subdivision}{s2}
+\input{stage2}
+\partstart{STAGE 3}{Stage 3. Independent chain lengths}{s3}
+\input{stage3}
+\partstart{STAGE 4}{Stage 4. Exact lengths and sizes}{s4}
+\input{stage4}
+\partstart{STAGE 5}{Stage 5. Two colours per component}{s5}
+\input{stage5}
+\input{pi}
+\partstart{MAJOR PROBLEMS}{Beyond Stage 5. Major problems}{problems}
+\input{problems}
+\partstart{VERIFICATION}{Verification and theorem guide}{proofs}
+\input{verification}
+\end{document}

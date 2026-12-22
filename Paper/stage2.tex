@@ -1,0 +1,121 @@
+\ttl{Stretching arcs while preserving kernels}
+\textit{A construction for properly coloured paths and more general rules on consecutive colours.}
+
+\call{\textbf{Main result.} For every even integer $L\ge4$ there is a finite directed graph with exactly three arc colours and no PCP-kernel. Its underlying graph is planar and bipartite. It contains directed cycles, and every simple directed cycle is properly coloured and has length exactly $3L$.}
+
+\sub{What this rules out}
+One might expect the obstruction to disappear once we rule out short cycles or make the graph bipartite. It survives both restrictions simultaneously. Even when the graph has no odd cycles, the relation of reaching another vertex along a properly coloured path can still contain the reachability triangle from Stage 1.
+
+A path here is directed, nonempty and visits no vertex twice. It is \emph{properly coloured} when consecutive arcs have different colours. On a cycle we also check the turn from the last arc to the first. Write $x\toPC y$ for a properly coloured path from $x$ to $y$. A \textbf{PCP-kernel} is a set $K$ with two properties.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item No member of $K$ can reach another member by such a path.
+\item Every vertex outside $K$ can reach at least one member by such a path.
+\end{itemize}
+
+\sub{The construction in one picture}
+Replace an arc $u\to v$ of colour $c$ by a private chain of length $L$. Use colour $c$ at both ends and change colour at each internal turn. Give each new internal vertex its own outgoing arc to a new sink. Copy the colour of the arc entering that vertex.
+
+\begin{center}
+\begin{tikzpicture}[pt/.style={circle,draw=ink,thick,fill=white,minimum size=8mm,font=\small},
+arr/.style={-{Stealth[length=2.6mm]},very thick}]
+\node[pt,fill=fog] (u) at (0,0) {$u$};
+\node[pt,fill=fog] (v) at (12,0) {$v$};
+\foreach \i in {1,2,3}{
+\node[pt] (x\i) at (3*\i,0) {$x_\i$};
+\node[pt,fill=fog] (s\i) at (3*\i,-1.7) {$s_\i$};}
+\foreach \a/\b/\col/\labelc in {u/x1/clrA/c,x1/x2/clrB/d,x2/x3/clrC/e,x3/v/clrA/c}
+\draw[arr,\col] (\a)--node[above] {$\labelc$} (\b);
+\foreach \i/\col/\labelc in {1/clrA/c,2/clrB/d,3/clrC/e}
+\draw[arr,\col] (x\i)--node[right] {$\labelc$} (s\i);
+\end{tikzpicture}
+
+{\small\color{grey}Length four, with three distinct colours $c,d,e$. Each $s_i$ has no outgoing arcs.}
+\end{center}
+A path starting at $x_1$ can reach $s_1$ in one step. A path arriving at $x_1$ from $u$ cannot take that same step, since it would use $c$ twice in succession. Having no outgoing arrows forces each sink into every kernel. Matching the colours keeps that sink unreachable by a proper path from any original vertex.
+
+\sub{What changes when the chain grows}
+A length-four replacement adds three chain vertices and three private sinks. Only the sinks join the kernel. The endpoints still see the original colour $c$, so a path through the chain must obey exactly the old colour tests at both ends. This lets us increase the length of a cycle without changing which original vertices can reach one another.
+\vfill
+{\small\color{grey}Lean 4.26 checks the kernel, colour, cycle and bipartition claims. Planarity follows from the drawing on the next page and the geometric argument below.}
+\newpage
+\ttl{The obstruction on ten vertices}
+The drawing specifies every arc of the starting graph $D$. Each arrow carries one colour. The list at right uses $ij$ for $i\to j$. All unlisted arcs are absent.
+
+\begin{center}
+\begin{minipage}{.64\linewidth}
+\begin{tikzpicture}[x=.202cm,y=.20cm,pt/.style={circle,draw=ink,thick,fill=white,minimum size=6.5mm,inner sep=0pt,font=\small\bfseries\sffamily},arr/.style={-{Stealth[length=2.4mm,width=1.7mm]},line width=1.05pt}]
+\input{drawing.tex}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}
+{\sffamily\bfseries\color{clrA}Colour 0}\\
+$05,\ 18,\ 32,\ 73,\ 86,\ 90$
+
+{\sffamily\bfseries\color{clrB}Colour 1}\\
+$04,\ 07,\ 31,\ 53,\ 76$
+
+{\sffamily\bfseries\color{clrC}Colour 2}\\
+$25,\ 30,\ 49,\ 83,\ 96,\ 56$
+
+\small\color{grey}The drawing uses straight segments. The included script checks all intersections using integer determinants.
+\end{minipage}
+\end{center}
+\sub{Five cycles, all properly coloured}
+Up to rotation, the cycles are $049$, $073$, $183$, $053$ and $253$, with the return to the first vertex implicit. To see completeness, discard the sink 6. Avoiding 3 leaves only $049$. Starting at 3, the next vertex is 0, 1 or 2. From 0 the only simple returns are through 7 or 5. From 1 the return is through 8, and from 2 it is through 5. Each triangle uses all three colours.
+
+\sub{Why there is no kernel}
+The sink 6 has to be selected. Vertices 5, 7, 8 and 9 reach 6 directly. Vertices 3 and 0 reach 6 by $3056$ and $056$. This excludes all six vertices. The table gives every maximal proper simple path from each remaining candidate. A shorter path is a prefix of one of these strings.
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}clc@{}}\toprule
+Start & Maximal paths & Reachable among $\{1,2,4,6\}$\\\midrule
+1 & $18325$ & 2\\
+2 & $253049,\ 25307$ & 4\\
+4 & $4907318$ & 1\\\bottomrule
+\end{tabular*}
+\end{center}
+Thus $1\toPC2$, $2\toPC4$ and $4\toPC1$ are the only arrows within the candidates. Independence allows at most one candidate. With none selected, all three fail absorption. With one selected, one of the others still fails. Hence no PCP-kernel exists.
+
+\vfill
+{\small\color{grey}For instance, $183$ cannot continue to 0 because $83$ and $30$ have the same colour. Returning to 1 would repeat a vertex. This leaves $18325$, where $56$ repeats the colour of $25$.}
+\newpage
+\ttl{Why the construction always works}
+\textbf{Transfer theorem.} Let $D$ be any finite loopless arc-coloured digraph and let $L\ge3$. Replace each arc by the pictured chain and exits. Write $D_L$ for the result and $S$ for all new sinks. Then the map $K\mapsto K\cup S$ is a bijection between the PCP-kernels of $D$ and $D_L$. A directed cycle of length $k$ expands to one of length $kL$, and every directed cycle arises this way. Proper colouring of each cycle is preserved in both directions.
+
+\sub{1\quad Choosing the colours}
+For an original colour $c$, choose $d,e$ so that $c,d,e$ are distinct. For odd $L$, start with $c$ and append the pair $d,c$ exactly $(L-1)/2$ times. For even $L$, start with $c,d,e,c$ and append $d,c$ exactly $(L-4)/2$ times. These words meet the endpoint and internal turn conditions. If the original palette has three colours, no new colour is needed.
+
+\sub{2\quad Reachability between original vertices}
+Expand each arc of a proper simple path into its chain. The chains have disjoint interiors, and the old vertices still occur exactly once. Turns at old vertices see the same colours as before. Conversely, any path between old vertices must finish each chain it enters, since the only exit leads to a sink. Contracting the chains preserves simplicity and every turn at an old vertex. Consequently $u\toPC v$ holds in $D_L$ exactly when it holds in $D$, for old $u,v$.
+
+\sub{3\quad Recovering every kernel}
+Each new sink must be selected, and its parent must be excluded because that parent reaches it directly. No original vertex can reach a new sink by a proper path. The unique incoming arc at the parent has the same colour as the exit. Therefore any kernel of $D_L$ restricts to an independent, absorbing set on the original vertices by step 2. In reverse, adding $S$ to an original kernel preserves independence. It also absorbs every new internal vertex by its own exit. The two operations are inverse.
+
+\sub{4\quad Cycles, bipartition and planarity}
+No directed cycle uses a sink. A cycle meeting a chain interior must traverse the whole chain, so we can rotate the cycle to start at an old vertex and contract. The chain turns are proper and the old turns are unchanged, including the closing turn. Thus every directed cycle of the ten-vertex graph becomes a proper cycle of length $3L$.
+
+For even $L$, put all original vertices on one side and alternate sides along each chain. Put each sink opposite its parent. For planarity, subdivide the segments in the drawing and place each leaf in a small disc around its parent, choosing disjoint discs that meet no other edges. This proves the main result.\hfill$\square$
+
+\vfill
+\call{\textbf{Example.} The 17 original arcs give $10+34(L-1)$ vertices and $17(2L-1)$ arcs. At $L=4$ this is a planar bipartite graph with 112 vertices, 119 arcs and five directed cycles of length 12.}
+\newpage
+\ttl{What carries over to other problems}
+\sub{Other ways to define an allowed path}
+Let $R(a,b)$ say whether colour $b$ may follow colour $a$. This is the standard framework of kernels by $H$-paths, with $R$ the adjacency relation of a graph on colours. The kernel proof uses just two local facts about the chain word $a_1,\ldots,a_L$ for a colour $c$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Both ends equal $c$, and every internal transition $R(a_i,a_{i+1})$ is allowed.
+\item For every $i<L$, the transition $R(a_i,a_i)$ is forbidden.
+\end{enumerate}
+The second fact blocks the exit to the private sink. The first preserves the original turns. The same kernel bijection follows. For example, suppose the only permitted transitions on colours are $0\to1\to2\to0$. Starting at any colour and following this rule for three transitions returns to that colour. Chains of length four work even though this rule distinguishes the order of the colours. This application concerns preservation of kernels. It gives no claim of nonexistence for this different rule.
+
+\sub{A further consequence for sparse graphs}
+The examples have maximum undirected degree six. The original graph has that maximum, internal vertices have degree three and new sinks have degree one. Also the shortest \emph{undirected} cycle has length $3L$. Removing leaves gives a subdivision of a simple graph with a triangle, and every remaining cycle follows whole chains.
+
+In fact every nonempty subgraph has average degree strictly below $2L/(L-1)$. If some subgraph met or exceeded that bound, removing vertices of degree at most one would preserve the bound and leave a nonempty subgraph of minimum degree two. It has no leaves and must consist of whole chains. With $r$ chains and $t>0$ original vertices its average degree would be
+\[
+\frac{2Lr}{(L-1)r+t}<\frac{2L}{L-1},
+\]
+a contradiction. The maximum average degree can therefore be made as close to two as desired.
+
+\sub{A predecessor of the private sink}
+Ben\'itez-Bobadilla, Galeana-S\'anchez and Hern\'andez-Cruz [6, Theorem 11 and Figure 6] replace certain parallel arcs using a new vertex with a private sink. Their rule forbids blue followed by green. They preserve reachability and transfer kernels by forcing the sink into every kernel. Here the blocked turn consists of two equal colours. Using a sink at every internal vertex lets us prescribe chain lengths and control the cycles at the same time.

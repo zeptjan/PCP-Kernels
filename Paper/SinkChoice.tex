@@ -1,0 +1,133 @@
+\input{style}
+\hypersetup{pdftitle={One arc, three kernel counts}}
+\renewcommand{\running}{RESEARCH NOTE}
+\lfoot{\small\sffamily\color{grey}Companion to Stages 1--5 \quad / \quad Edition 1.3.1}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{One arc, three counts}{one}
+\ttl{One arc, three kernel counts}
+\textit{A consequence of combining the ten-vertex construction with a path-partition criterion of Galeana-S\'anchez and Montellano-Ballesteros.}
+
+\call{\textbf{Result.} Recolouring a single arc outside all directed cycles can give exactly zero, one or two PCP-kernels. All directed cycles retain their colours. The full family of properly coloured paths fails the 2017 partition test in all three cases. Selecting the forced sinks first lets the same test certify both positive cases.}
+
+\sub{The graph}
+A properly coloured path follows arrows, changes colour at every turn and repeats no vertex. Write $u\leadsto v$ for such a path of positive length. A PCP-kernel is a set whose members cannot reach one another and which every outsider can reach. The paths may pass through any vertices of the graph.
+
+\begin{center}
+\begin{minipage}{.62\linewidth}
+\begin{tikzpicture}[x=.194cm,y=.19cm,pt/.style={circle,draw=ink,thick,fill=white,minimum size=6.5mm,inner sep=0pt,font=\small\bfseries\sffamily},arr/.style={-{Stealth[length=2.4mm,width=1.7mm]},line width=1.05pt}]
+\input{switchgraph.tex}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}
+{\sffamily\bfseries\color{clrA}Colour 0}\\
+$05,18,32,73,86,90$
+
+{\sffamily\bfseries\color{clrB}Colour 1}\\
+$04,07,31,53,76$
+
+{\sffamily\bfseries\color{clrC}Colour 2}\\
+$25,30,49,83,96$
+
+{\sffamily\bfseries Dashed arc $56$}\\
+Choose $c=2,1$ or $0$.
+
+{\small The digits $ij$ mean $i\to j$. Vertex 6 has no outgoing arc. Every kernel must include it.}
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Colour of $5\to6$ & Candidates left after 6 & All PCP-kernels & Count\\\midrule
+$\textcolor{clrC}{2}$ & $\{1,2,4\}$ & none & \textbf{0}\\
+$\textcolor{clrB}{1}$ & $\{4\}$ & $\{4,6\}$ & \textbf{1}\\
+$\textcolor{clrA}{0}$ & $\{0,4\}$ & $\{0,6\}$ or $\{4,6\}$ & \textbf{2}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The five directed cycles, written with the closing step understood, are $049,073,183,053,253$. Each has three different colours. Discarding 6 and tracing a first return from 3 gives the last four. Avoiding 3 leaves just $049$. No choice of $c$ changes this list.
+
+\newpage
+\pdfbookmark[0]{Proof and the 81 assignments}{counts}
+\ttl{Why the count changes}
+\sub{A reduction for arbitrary path families}
+Let $R$ record the ordered pairs joined by permitted paths. Choose a set $F$ of vertices with no outgoing $R$-arrow. Every kernel must contain $F$. Remove $F$ and every vertex with an $R$-arrow into $F$ from the list of eligible endpoints, leaving $U$. Then
+\[
+ J\longmapsto F\cup J
+\]
+is a bijection from kernels of $R$ restricted to $U$ onto kernels of $R$. Indeed, $F$ absorbs the removed outsiders and has no conflict with $U$. Every outsider still in $U$ must be absorbed by $J$. These facts prove both directions and restriction to $U$ gives the inverse.
+
+\call{\textbf{Keep the paths.} Compute reachability before restricting endpoints. For example, $4\leadsto 0$ uses $4,9,0$. Vertex 9 has already been excluded from selection because it reaches 6 directly. It must remain available for travel.}
+
+\sub{All four exits can be analysed at once}
+Allow the colours of $56,76,86,96$ to vary independently in $\{0,1,2\}$ and name them $a,b,d,e$ in that order. Take $F=\{6\}$. Vertices 5, 7, 8 and 9 are excluded immediately. Vertex 3 reaches 6 by $3056$ or $3256$ because the two possible arrivals at 5 have different colours.
+
+The middle column gives every proper simple prefix ending at an exit's tail, starting at a remaining candidate. To reproduce a row, follow the arc list, skipping used vertices, 6 and the previous colour. Record each encounter with an exit tail and keep going until the path stops. A candidate survives precisely when every listed arrival colour matches its exit.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cll@{}}\toprule
+Start & Prefixes before the last step to 6 & Survives exactly when\\\midrule
+0 & $049,\ 05,\ 07,\ 07318$ & $a=0,\ b=1,\ d=0,\ e=2$\\
+1 & $18,\ 18325$ & $a=2,\ d=0$\\
+2 & $25,\ 253049,\ 25307$ & $a=2,\ b=1,\ e=2$\\
+4 & $49,\ 4907,\ 4907318$ & $b=1,\ d=0,\ e=2$\\\bottomrule
+\end{tabular*}
+\end{center}
+Among $1,2,4$ the only reaches are $1\leadsto2$, $2\leadsto4$, $4\leadsto1$. These can be read from the prefixes above. Every path reaching one of the other candidates can continue at least to the next exit tail in this graph. The reverse reaches are absent. A directed triangle with no reverse pair has no kernel, since at most one member can be chosen and one outsider cannot reach it.
+
+Any two of $1,2,4$ survive together only when $(a,b,d,e)=(2,1,0,2)$, where all three survive. Vertex 0 survives only at $(0,1,0,2)$, together with 4. The paths $04$ and $490$ give mutual reachability and exactly two singleton choices. Every other assignment leaves at most one candidate, hence a unique kernel. This proves the first table and gives the complete count over $3^4=81$ assignments. \textbf{One has no kernel, 79 have one, and one has two.}
+
+\newpage
+\pdfbookmark[0]{The 2017 test and the triangle}{pi}
+\ttl{What the 2017 theorem can detect}
+Theorem 3 of [1, p.~985] gives a sufficient condition for a prescribed family of paths to have a kernel. Partition the paths into transitive classes. In a class, paths from $x$ to $y$ and from $y$ to $z$ must imply a path from $x$ to $z$ in that class. Make a colour digraph with an arrow from class $i$ to class $j$ when a path of $i$ can end where a path of $j$ starts. The criterion requires no directed odd cycle of length greater than one in this auxiliary digraph.
+
+\sub{An obstruction that survives every colouring of the exits}
+\begin{center}
+\begin{tikzpicture}[pt/.style={circle,draw=ink,fill=fog,thick,minimum size=8mm,font=\sffamily\bfseries},arr/.style={-{Stealth[length=2.6mm]},line width=1.1pt}]
+\foreach \i/\a/\b/\c in {0/1/2/4,8/i/j/k}{
+\begin{scope}[xshift=\i cm]
+\node[pt] (a) at (0,2.7){$\a$};
+\node[pt] (b) at (2.15,0){$\b$};
+\node[pt] (c) at (-2.15,0){$\c$};
+\draw[arr,accent](a)--(b);\draw[arr,accent](b)--(c);\draw[arr,accent](c)--(a);
+\end{scope}}
+\node[font=\small\sffamily] at (0,-.85){Reachable pairs};
+\node[font=\small\sffamily] at (8,-.85){Forced cycle of path classes};
+\node at (4,1.3){\Large$\Longrightarrow$};
+\end{tikzpicture}
+\end{center}
+Choose the paths $1832$, $25304$, $490731$ witnessing the three reaches. Denote their classes by $i,j,k$. If the first two shared a class, transitivity would force $1\leadsto4$. This reverse reach is absent. The same argument at the other two turns forces three distinct labels. The labels form a directed triangle $i\to j\to k\to i$, contradicting the criterion. Even discarding paths while preserving at least one direction of every unordered conflict cannot help, because each of the three reaches is one-way.
+
+\sub{A strictly more permissive sufficient test}
+First use the forced-sink reduction on page 2. Apply [1, Theorem 3] to paths whose two endpoints remain eligible, allowing the paths to use all original vertices. In the theorem's graph, the vertices outside $U$ have no incident reach in this restricted family. Intersect the returned kernel with $U$ and then restore $F$. An empty path family is immediate.
+
+Every successful full partition restricts to a successful one on the remaining endpoints. Transitivity survives because the two outer endpoints remain eligible. Deleting empty classes and paths adds no arrows to the colour digraph. The converse fails here. In every one-kernel case at most one eligible vertex remains, so the residual relation is empty. In the two-kernel case give the paths in each direction their own class by direction. This gives two transitive classes, so [1, Theorem 2] applies as well.
+
+\call{\small The full-family test fails on all 81 colourings. The reduced test certifies all 80 positive cases. This compares the direct hypotheses of [1]. It makes no claim about the cost of finding a partition or priority for sink selection.}
+
+\newpage
+\pdfbookmark[0]{Arbitrarily long cycles and connected copies}{family}
+\ttl{The effect persists at every scale}
+\sub{Long cycles with exactly one changed arc}
+Fix any even $L\ge4$. Keep the four arcs into 6 at length one. Replace each of the other 13 arcs by a private chain of length $L$. On an arc of colour $a$, start with $a,b,d,a$ for three distinct colours and append $(b,a)$ as needed. From every internal vertex add an arc to its own new sink, matching the incoming colour. Use the same words for all three choices of $c$ on page 1.
+
+Every new sink is forced and excludes its parent. No properly coloured path from an old vertex can enter a new private sink. Its last two colours would agree. Expanding and contracting whole chains preserves proper simple reachability on old vertices. Thus the kernels are exactly the old kernels with all new sinks added. The reachability triangle also survives, so the full partition criterion still fails. Removing the forced sinks and their predecessors in the reachability relation gives exactly the same residual problem as before.
+
+The same planar drawing works by subdivision and adding leaves. Give 6 one side and every other original vertex the other. Alternate sides along the even chains and put each leaf opposite its parent. The graph is bipartite. Each directed cycle has length $3L$ and is properly coloured. Every undirected cycle avoiding 6 has length at least $3L$. A cycle through 6 uses two unit edges and at least one whole chain, hence has length at least $L+2$.
+
+\call{\textbf{At $L=4$} there are $10+26(L-1)=88$ vertices and $17+26(L-1)=95$ arcs. All five directed cycles have length 12. The same three choices of a single arc still give zero, one and two kernels.}
+
+\sub{An exponential change on connected graphs}
+Take $r\ge1$ disjoint copies of this graph. In all but the first use $c=0$. Link each successive pair by one new source with an arc to each copy's vertex 6. These two arcs can both have colour 0. Each new source must be excluded because it reaches a forced sink. No path from a copy can enter a source. Consequently each selection of one kernel per copy gives exactly one kernel of the combined graph, and every kernel arises this way.
+
+The counts for $c=2,1,0$ in the first copy are therefore $0,2^{r-1},2^r$. These graphs are connected after ignoring direction. The joining edges are bridges. Drawing the copies with 6 on the outer face preserves planarity. The sources fit the common bipartition and the maximum undirected degree is at most six. For fixed $L$ the vertex count is linear in $r$. Thus changing one arc can take the count from zero to exponentially many.
+
+\sub{Sources and verification}
+{\small [1] H. Galeana-S\'anchez and J. J. Montellano-Ballesteros, \href{https://doi.org/10.1016/j.disc.2017.01.008}{A Richardson's theorem version for $\Pi$-kernels}, Discrete Math. 340 (2017), 984--987.
+
+Bai, Fujita and Zhang already select sinks in the \href{https://arxiv.org/abs/1704.08455v1}{proof of Theorem 5} for unicyclic digraphs. The forced sink and triangle on $1,2,4$ occur in \href{https://doi.org/10.5281/zenodo.25286118}{Hughes's seven-vertex example}. See the main paper, references [1], [4] and [6].
+
+\code{SinkChoice.lean} checks sink removal, the triangle obstruction on class relations, three seed cases, transfer, bipartiteness and directed lengths. The path interpretation, 81-case count, geometry and product proof are written. Python checks all 81 seeds and sample expansions and products. For AI contributions see the main paper, p.~27.}
+\end{document}

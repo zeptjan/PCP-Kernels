@@ -1,0 +1,7 @@
+Lean/.lake/
+__pycache__/
+*.pyc
+Paper/*.aux
+Paper/*.out
+Paper/*.log
+Paper/*.pdf

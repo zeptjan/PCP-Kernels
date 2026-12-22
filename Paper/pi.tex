@@ -1,0 +1,63 @@
+\newpage
+\pdfbookmark[1]{5.7. Reduction to the two-class criterion}{pi-local}
+\ttl{5.7  The earlier two-class theorem}
+\call{\textbf{Status of Stage 5.} The existence theorem follows from a published criterion after a change of colours, a restriction of paths and a component argument. We give the deduction here. The constructive proof in Sections 5.1--5.4 can also be checked independently.}
+
+\sub{The criterion and the role of paths}
+For a digraph $D$, choose a family $\Pi$ of directed paths. A $\Pi$-kernel uses exactly the independence and absorption conditions of Stage 1 with reachability defined by $\Pi$. A path class is transitive if a path in the class from $x$ to $y$ and another from $y$ to $z$ imply the existence of one from $x$ to $z$ in the class. There is no requirement to use their literal concatenation.
+
+Galeana-S\'anchez and Montellano-Ballesteros [9, Theorem 2, p.~985] cite [8] for the result that a partition of $\Pi$ into two transitive classes guarantees a $\Pi$-kernel. Here we work with positive-length simple paths and make the relations both transitive and irreflexive. This avoids any dependence on a convention about paths from $x$ back to $x$.
+
+\sub{Applying it on the eligible endpoints}
+Fix a strongly connected component $C$ and a set $U$ of eligible vertices in it. Keep the whole component for travel. Section 5.1 gives two transitive reachability relations $R_0,R_1$ on $U$. Every proper path between distinct members of $U$ has one transformed colour, fixed by its first arc. Conversely each $R_i$-reach between distinct vertices has a simple witness of that transformed colour. The two classes can reach the same pair by different paths.
+
+Number $U$ injectively by $f$. For each $i$, retain only the paths of transformed colour $i$ whose endpoints satisfy
+\[
+ xT_i y \quad\Longleftrightarrow\quad xR_i y\ \land\
+ \bigl(\neg yR_i x\ \lor\ f(x)<f(y)\bigr).
+\]
+Thus a one-way reach stays, while a mutual pair keeps the direction of increasing number. If $xT_i yT_i z$, then $xR_i z$. If $zR_i x$, transitivity gives both reverse reaches along the two steps, so $f(x)<f(y)<f(z)$. Either way $xT_i z$. Each class is irreflexive.
+
+Apply Theorem 2 to this retained family on $C$. Every vertex of $C\setminus U$ must be selected because it starts no retained path. No retained path ends there either, so intersecting the resulting kernel with $U$ gives a kernel on $U$. If just one class is nonempty, select its maximal vertices by finiteness and transitivity. With neither class, select all of $U$.
+
+\sub{Why the answer survives}
+Every absorption witness used on $U$ is still a proper path. Every conflict between distinct eligible vertices survives in at least one direction. Thus independence also holds for the full family on $U$. Combining components as in Section 5.2 proves Stage 5. \hfill$\square$
+
+{\small\color{grey}Lean checks the local endpoint reduction, lifting and existence in \code{PiReduction.lean}. Its existence proof uses the checked \code{Selection.two} lemma. No published theorem is imported as an axiom.}
+
+\newpage
+\pdfbookmark[1]{5.8. The 2017 colour digraph}{pi-global}
+\ttl{5.8  A second route via Theorem 3}
+Galeana-S\'anchez and Montellano-Ballesteros [9, Theorem 3, p.~985] allow any number of transitive path classes. Make a new digraph with one vertex per class. Draw $i\to j$ if some path in $i$ ends where a path in $j$ starts. The theorem requires that this \emph{colour digraph} have no odd directed cycle of length greater than one.
+
+\sub{Why the distinction matters}
+\begin{center}
+\begin{tikzpicture}[pt/.style={circle,draw=ink,fill=white,thick,minimum size=7mm,font=\sffamily\small},arr/.style={-{Stealth[length=2.4mm]},line width=1.1pt}]
+\foreach \v/\x/\y in {0/0/2,1/3/2,2/3/0,3/0/0}
+\node[pt](a\v) at (\x,\y) {\v};
+\draw[arr,clrB](a0)--node[above]{$P$}(a1);
+\draw[arr,clrC](a1)--node[right]{$Q$}(a2);
+\draw[arr,clrB](a2)--node[below]{$R$}(a3);
+\draw[arr,clrC](a3)--node[left]{$R$}(a0);
+\node[align=center,font=\small\sffamily] at (5.9,1){one class\\per path};
+\node[pt,fill=fog](p) at (8.7,2){$P$};
+\node[pt,fill=fog](q) at (11.7,2){$Q$};
+\node[pt,fill=fog](r) at (10.2,0){$R$};
+\draw[arr,accent](p)--(q);\draw[arr,accent](q)--(r);\draw[arr,accent](r)--(p);
+\node[font=\small\sffamily] at (1.5,-.95){Original graph};
+\node[font=\small\sffamily] at (10.2,-.95){Three classes in the colour digraph};
+\end{tikzpicture}
+\end{center}
+The alternating square has only an even directed cycle. Giving each proper path its own class produces a directed triangle on the classes of $P=01$, $Q=12$, $R=230$. The two arrows marked $R$ belong to one path. The original graph's parity alone cannot justify the application of Theorem 3.
+
+\sub{A partition that works}
+In each component form the two retained classes of Section 5.7, now taking all its vertices as eligible. Give each nonempty class its own label specific to that component. Keep every proper simple path between distinct components in a separate singleton class. The resulting family can be smaller than the original one. All classes are transitive. In particular, a cross-component path cannot follow itself.
+
+Order the components topologically, giving them distinct ranks. For a class $i$, all its paths start at the same component rank $s_i$ and end at the same rank $t_i$. We have $s_i\le t_i$, strictly for cross-component classes. An arrow $i\to j$ requires $t_i=s_j$. Around a directed cycle all these inequalities must be equalities. Such a cycle therefore lies inside a single component's group of at most two labels. It cannot have odd length greater than one.
+
+Theorem 3 supplies a kernel of the retained family. All cross-component paths remain, and the conflict and absorption argument of Section 5.7 applies globally. An empty family gives the whole vertex set as kernel. This proves the same existence statement. \hfill$\square$
+
+\sub{What this comparison establishes}
+The four-page article [9] gives general conditions for existence. It contains no matching minimum-order proof, subdivision with private sinks, prescription of cycle lengths or size bound from Stages 1--4. This observation concerns [9] alone. The two-class statement from [8] is available through [9], while the rest of [8] remains unreviewed.
+\vfill
+{\small\color{grey}This second reduction is a written proof. The 2017 paper states the general criterion. The particular grouping using transformed colours is a deduction made here. Its historical priority has not been established.}

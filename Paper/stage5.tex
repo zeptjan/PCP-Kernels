@@ -1,0 +1,187 @@
+\ttl{Two colours and kernels by\\properly coloured paths}
+\textit{An existence theorem with a separate colour allowance in each strongly connected component.}
+
+\sub{The question}
+In a finite loopless digraph, colour each arc. A properly coloured path has at least one arc, visits no vertex twice and changes colour at every turn. A properly coloured directed cycle must also change colour at its closing turn. Write $x\leadsto y$ when such a path goes from $x$ to $y$. A \textbf{PCP-kernel} is a set $K$ such that no distinct members reach one another in either direction and every vertex outside $K$ reaches some member.
+
+\call{\textbf{Component theorem.} Suppose every directed cycle has even length. Within each strongly connected component at most two colours may appear on internal arcs. Then the graph has a PCP-kernel. Different components may use different pairs of colours. Arcs joining components may use any colours.}
+
+A strongly connected component is a maximal group of vertices that can all reach each other when colours are ignored. The theorem immediately gives the following two cases.
+
+\textbf{Theorem B.} At most two colours on the entire graph and no odd directed cycle suffice. Colours on a cycle need not alternate.
+
+\textbf{Theorem A.} At most two colours on the entire graph and proper colouring of every directed cycle suffice. Indeed, alternating two colours around a cycle forces its length to be even, so Theorem B applies.
+
+\sub{Why the closing turn matters}
+\begin{center}
+\begin{tikzpicture}[dot/.style={circle,draw=ink,fill=white,minimum size=5mm,inner sep=0pt},arr/.style={-{Stealth[length=2.2mm]},line width=1.5pt}]
+\foreach \i/\x/\y in {0/0/0,1/1.5/0,2/1.5/1.5,3/0/1.5,4/5/0,5/7/0,6/6/1.5,7/10/0,8/12/0,9/11/1.5}
+\node[dot] (v\i) at (\x,\y) {};
+\foreach \x/\y/\c in {0/1/clrB,1/2/clrC,2/3/clrB,3/0/clrC,4/5/clrB,5/6/clrC,6/4/clrB,7/8/clrB,8/9/clrC,9/7/clrA}
+\draw[arr,\c] (v\x)--(v\y);
+\draw[clrB,thick] (5,0) circle (.37);
+\foreach \x/\t in {0.75/Alternating square,6/Red meets red,11/Third colour}
+\node[font=\small\sffamily,text=ink] at (\x,-.76) {\t};
+\end{tikzpicture}
+\end{center}
+The red and blue square closes correctly. On the triangle, returning along red makes the next red step illegal. A third colour removes this obstruction. Section 5.4 gives a graph showing that three colours really can defeat the kernel guarantee.
+
+\sub{Scope}
+The proof uses the two-relation principle behind Sands, Sauer and Woodrow [2]. Theorem A also follows from [3]. Sections 5.5--5.6 compare [5]. Sections 5.7--5.8 derive the component theorem from the earlier $\Pi$-kernel criteria [8, 9].
+\newpage
+\ttl{5.1  From parity to two relations}
+\sub{Assigning sides within a component}
+Every directed closed walk has even length. Indeed, a nonempty one is a simple cycle or splits at a repeated vertex into two shorter closed walks. Induction proves the assertion, including the empty walk.
+
+Fix a component $C$ and a root $r$ in it. Assign $b(v)$ to be the parity of the length of any directed walk from $r$ to $v$. To compare two choices, append the same directed walk from $v$ to $r$ to each. Both totals are even, so both choices give the same bit. Appending one arc changes the bit. Thus $b(u)\ne b(v)$ on every internal arc $uv$.
+
+The return walk is essential. The acyclic graph with arcs $01,12,02$ has no directed cycles, yet its underlying undirected graph is a triangle. The argument applies separately within each component.
+
+\sub{Changing the labels on the arrows}
+Encode the two internal colours by bits. For each arc $uv$ in $C$, set
+\[
+                   c'(uv) = c(uv) \mathbin{\oplus} b(u),
+\]
+where $\oplus$ is addition modulo two. For two consecutive arcs $uv,vw$,
+\[
+      c'(uv)\oplus c'(vw)=c(uv)\oplus c(vw)\oplus 1.
+\]
+The transformed bits agree exactly when the original colours differ. The vertex sequence stays the same, so simplicity is preserved in both directions. No assumption on the original colours around cycles was used.
+
+\begin{center}
+\begin{tikzpicture}[dot/.style={circle,draw=ink,fill=white,minimum size=6mm,inner sep=0pt,font=\small},arr/.style={-{Stealth[length=2mm]},line width=1.4pt}]
+\foreach \y/\lab in {0/Original,-1.15/Transformed}{
+\node[anchor=east,font=\small\sffamily,text=ink] at (-.6,\y) {\lab};
+\foreach \i/\val in {0/0,1/1,2/0,3/1,4/0}
+\node[dot] at (2*\i,\y) {\val};}
+\foreach \i/\c in {0/clrB,1/clrC,2/clrB,3/clrC}{
+\draw[arr,\c] (2*\i+.34,0) -- (2*\i+1.66,0);
+\draw[arr,clrB] (2*\i+.34,-1.15) -- (2*\i+1.66,-1.15);}
+\end{tikzpicture}
+
+{\small The digits show the two sides. An alternating path becomes a one-colour path.}
+\end{center}
+
+\sub{Keep the paths when restricting the endpoints}
+For $i=0,1$ let $R_i(x,y)$ mean that a walk from $x$ to $y$ in $C$ uses only transformed colour $i$. Allow zero steps. Each relation is transitive by concatenation. For distinct endpoints a monochromatic walk shortens to a monochromatic simple path by erasing repeated segments. Any path between members of $C$ stays in $C$, since each intermediate vertex is mutually reachable with the endpoints. Therefore, for $x\ne y$ in $C$,
+\[
+                 x\leadsto y \quad\Longleftrightarrow\quad R_0(x,y)\ \lor\ R_1(x,y).
+\]
+Compute both relations in the full component. Restricting their endpoints to any eligible subset preserves transitivity and keeps all paths through ineligible vertices.
+\newpage
+\ttl{5.2  Choosing and combining kernels}
+\sub{Two transitive relations}
+\textbf{Lemma.} Let $R,B$ be transitive relations on a finite set $S$. There is a subset $K$ with no relation in either direction between distinct members such that every outsider reaches $K$ by $R$ or $B$.
+
+\textit{Proof.} Number the elements distinctly. Replace $R$ by a strict relation $P$ that keeps $xRy$ if $yRx$ fails, or if the number of $x$ is smaller than that of $y$. This preserves at least one direction of each related distinct pair. It is irreflexive. For $xPyPz$ we have $xRz$. If $zRx$ then all three are mutually related by $R$, so their numbers increase along the two steps. Hence $xPz$ in either case.
+
+Call a point with no outgoing $P$-arrow to the current set a sink. Every non-sink has a $P$-arrow to a sink by finiteness and transitivity. If there are distinct sinks $x,y$ with $xBy$, delete $x$ and repeat on the remaining set with the relations restricted to it. When no such pair remains, select all remaining sinks.
+
+Remaining sinks are independent for $P$ and $B$, hence for $R$ and $B$. Every surviving non-sink reaches a selected sink by $P$, hence by $R$. Each deleted point had a $B$-arrow to a sink that stayed a sink until selected or itself deleted. Following these arrows in deletion order ends at a selected point. Transitivity of $B$ gives absorption. The empty set causes no difficulty. \hfill$\square$
+
+\sub{Combining the components}
+Process the components in reverse topological order of the acyclic graph obtained by contracting each component. Start with $K=\varnothing$. In component $C$, exclude from selection every $x$ that already reaches $K$ by a properly coloured simple path in the original graph. Apply the lemma to the remaining endpoints with the two relations of Section 5.1. Add the selected vertices to $K$.
+
+Excluded vertices are absorbed already. The lemma absorbs every other unselected vertex and guarantees independence inside $C$. Newly selected vertices cannot reach an earlier selection by the exclusion test. Previously processed components cannot reach $C$ even ignoring colours, by the order of processing. This proves the component theorem. The same argument works if only a specified subset of vertices is eligible and needs absorption, keeping all vertices available for travel.
+
+\sub{5.3  Why deleting vertices fails}
+\begin{minipage}[c]{.34\linewidth}
+\centering
+\begin{tikzpicture}[dot/.style={circle,draw=ink,fill=white,minimum size=7mm,inner sep=0pt,font=\small},arr/.style={-{Stealth[length=2mm]},line width=1.2pt}]
+\foreach \i/\x/\y/\c in {0/0/0/fog,1/1.6/1.25/white,2/3.2/0/fog,3/1.6/-1.25/white,4/1.6/0/fog}
+\node[dot,fill=\c] (v\i) at (\x,\y) {\i};
+\foreach \x/\y/\c in {0/1/clrB,1/2/clrC,2/3/clrB,3/0/clrC,1/4/clrB,3/4/clrB}
+\draw[arr,\c] (v\x)--(v\y);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.63\linewidth}
+Sink 4 must be chosen. Vertices 1 and 3 reach it directly. Deleting them leaves 0 and 2 isolated, so the induced graph would select both. But $0\to1\to2$ and $2\to3\to0$ are both properly coloured. Choose just one of 0 and 2 along with 4. This is the precise failure of an algorithm that deletes vertices before computing reachability.
+\end{minipage}
+\newpage
+\ttl{5.4  Sharpness and verification}
+\sub{Why three colours suffice for a counterexample}
+On vertices $0,\ldots,9$, write $ij$ for $i\to j$. Take exactly the following arcs.
+\begin{center}
+\begin{tabular}{cl}
+\toprule Colour & Arcs\\\midrule
+0 & 05,\ 18,\ 32,\ 73,\ 86,\ 90\\
+1 & 04,\ 07,\ 31,\ 53,\ 76\\
+2 & 25,\ 30,\ 49,\ 83,\ 96,\ 56\\\bottomrule
+\end{tabular}
+\end{center}
+The only directed cycles up to rotation are $049,073,183,053,253$ with the return to the first vertex understood. All five use all three colours. Sink 6 is forced. Vertices $0,3,5,7,8,9$ reach it. Among the remaining candidates $1,2,4$, the full-graph proper reachability relation is precisely $1\leadsto2\leadsto4\leadsto1$, with no reverse pairs. These finite checks can be reproduced by extending paths one unused vertex at a time, avoiding the previous colour. At most one candidate can be chosen and no single candidate absorbs the other two. Lean checks nonexistence independently. Together with Theorem A, this proves the minimum colour count is three under the proper-cycle hypothesis.
+
+\sub{Algorithm for at most two global colours}
+Under Theorem B, removing a closed subwalk from an alternating walk deletes an even number of arcs. The remaining colours still alternate. Thus for distinct endpoints ordinary search on states (vertex, next required colour), starting in both states, computes simple proper reachability. This also gives Theorem A directly from the walk theorem [3, Theorem 1] by allowing transitions precisely between different colours.
+
+Use searches from every vertex to compute this table, ordinary reachability and the two transformed relations inside each component. With $n$ vertices and $m$ arcs, the searches cost $O(n(n+m))$. For a component of size $s$, scanning pairs for sinks and conflicts costs $O(s^2)$ per round for at most $s+1$ rounds. The reference algorithm takes $O(n^3)$ time on simple digraphs and $O(n^2)$ space using Boolean tables. This upper bound carries no optimality claim.
+
+\sub{Evidence and related work}
+Lean 4.26.0 checks \code{theoremA}, \code{theoremB}, \code{local\_boundary}, \code{restricted} and \code{sharp} in \code{Stretch.Boundary}. The executable Python algorithm and its time analysis are separate from the formal existence proof. The extension to different local palettes concerns existence. The global two-colour search shortcut need not apply to it.
+
+\sub{A consequence for all recolourings}
+Keep only the arrows of the bipartite family in Stage 2. Every assignment of two colours has a kernel by Theorem B. The specific three-colouring in Stage 2 has none, even though every directed cycle is properly coloured. This holds for arbitrarily large directed girth. Lean checks this combination in \code{Applications.separates}.
+\newpage
+\ttl{5.5  Comparison with path partitions}
+Ben\'itez-Bobadilla and Galeana-S\'anchez [5] give criteria for a chosen family of paths to have a kernel. We compare their criteria on the family of \emph{all} positive-length properly coloured simple paths. For a path class, its relation records the ordered pairs joined by some path in that class.
+
+\call{\textbf{The distinction.} Their Corollary 2.3 requires a specific way to combine three classes of paths across the graph. Our component theorem uses two relations inside each component and processes components from sinks backwards. The next page gives examples where the latter works and the former cannot apply directly.}
+
+\sub{Where the methods overlap}
+Lemma 2.1 of [5, pp.~2--3] builds a closure, drawing an arrow for each reachable pair. A kernel for the given paths is precisely an ordinary kernel in that closure. For properly coloured paths, [1, Observation 2] already records this equivalence. The proof of [5, Theorem 2.2] also restricts a previously formed closure. This is related to keeping paths through vertices that cease to be eligible endpoints.
+
+\sub{Where the conditions differ}
+\textbf{Theorem 2.1, p.~3.} The path family must split into two quasi-transitive classes. Two consecutive reaches in one class must yield a reach in that class between the outer vertices in at least one direction. Also, every directed triangle of the full closure must have at least two of its arrows reversible.
+
+\textbf{Theorem 2.2, p.~3, and Corollary 2.3, p.~7.} The properly coloured case asks for three disjoint, nonempty path classes. The relations $P,Q$ of the first two are transitive. The third must have relation
+\[
+ T(x,z) \quad\Longleftrightarrow\quad \exists y\ \big(P(x,y)\land Q(y,z)\big).
+\]
+Different classes can relate the same endpoints. The two internal relations obtained by the bit transformation in Section 5.1 need no such mixed composition rule. In particular, a path between components need not arise by composing two internal paths.
+
+\textbf{Corollary 2.4, p.~8.} This adds ordinary paths of bounded length as an alternative way of reaching the set. The resulting absorption condition alone would allow an improperly coloured path. The article explicitly separates constructive existence from runtime analysis on p.~4.
+
+\sub{Scope of this comparison}
+The article does not state Theorems A or B or the component theorem. Its criteria do not automatically hold for all the graphs treated here. This leaves open indirect deductions and overlap with other papers. Theorem A already follows from [3] by the argument in Section 5.4.
+
+
+\newpage
+\ttl{5.6  Two examples separating the tests}
+Write $ij$ for an arrow from $i$ to $j$. Red and blue label the original arcs. The classes $P,Q,T$ of Section 5.5 are arbitrary and need not coincide with either colour.
+
+\sub{Example B \enspace A single strongly connected component}
+\begin{minipage}[c]{.38\linewidth}\centering
+\begin{tikzpicture}[dot/.style={circle,draw=ink,fill=white,minimum size=7mm,inner sep=0pt,font=\small},arr/.style={-{Stealth[length=2mm]},line width=1.2pt}]
+\foreach \i/\x/\y in {0/0/1.9,1/2/1.9,2/2/0,3/0/0,4/4/0}
+\node[dot] (v\i) at (\x,\y) {\i};
+\foreach \x/\y/\c in {0/1/clrB,1/2/clrB,2/3/clrC,3/0/clrC}
+\draw[arr,\c] (v\x)--(v\y);
+\draw[arr,clrB] (v2) to[bend left=24] (v4);
+\draw[arr,clrC] (v4) to[bend left=24] (v2);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.6\linewidth}
+The cycles $01230$ and $242$ are even. The first has repeated consecutive colours. Theorem B applies and $\{0,2\}$ is a kernel. The only proper paths longer than one arc are $123$ and $301$. Thus in the reachability triangle $0\leadsto1\leadsto3\leadsto0$, only $1\leadsto3$ is reversible. Theorem 2.1 of [5] fails its triangle test.
+\end{minipage}
+
+\sub{Example A \enspace All directed cycles properly coloured}
+\begin{minipage}[c]{.45\linewidth}\centering
+\begin{tikzpicture}[dot/.style={circle,draw=ink,fill=white,minimum size=6mm,inner sep=0pt,font=\small},arr/.style={-{Stealth[length=1.8mm]},line width=1.1pt}]
+\foreach \i/\x/\y in {0/0/0,1/1.35/0,2/2.8/1.05,3/4.25/0,4/5.6/0,5/2.3/-1.05,6/3.3/-1.05}
+\node[dot] (v\i) at (\x,\y) {\i};
+\foreach \x/\y in {1/2,2/3,3/4,1/5,5/6,6/3}
+\draw[arr,clrB] (v\x)--(v\y);
+\draw[arr,clrB] (v0) to[bend left=26] (v1);
+\draw[arr,clrC] (v1) to[bend left=26] (v0);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}
+The only directed cycle is $010$, which alternates. Each proper simple path is a single arc. A kernel is $\{0,2,4,6\}$. In a split into two quasi-transitive classes, consecutive arcs on each route from 0 to 4 must alternate classes, since no shortcut exists in either direction. Routes of four and five arcs share their first and last arrows, so this is impossible.
+\end{minipage}
+
+\sub{Why Corollary 2.3 fails on both graphs}
+Take the red chain $0,1,2,4$ in B or $0,1,2,3$ in A. None of its three arrows can be factored through a third vertex by two proper reaches. Thus none can belong to $T$. Neither consecutive pair has a proper shortcut. Two adjacent arrows cannot both belong to $P$ or both to $Q$ by transitivity. The order $P,Q$ would also give a shortcut via $T$. That leaves only $Q,P$ for each adjacent pair, forcing the middle arrow to belong to $P$ and to be excluded from $P$ at once.
+
+For Corollary 2.4 with all proper paths and $k\ge2$, both missing shortcuts have directed distance two, each with a unique intermediate vertex for a pair of proper reaches. The rule forces both adjacent pairs into order $P,Q$. Each middle arrow is the unique proper path between its endpoints, so it cannot belong to both disjoint classes.
+
+\call{\small Lean checks the obstruction to Corollary 2.3 and both examples. A separate enumeration checks all three tests. These are examples outside the hypotheses of the cited criteria. They do not contradict the published theorems.}

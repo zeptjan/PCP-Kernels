@@ -1,0 +1,119 @@
+
+== witnesses ==
+7 vertices; 4 colours. Cycles: [[0, 3], [0, 4], [0, 5, 3], [1, 3], [2, 5, 3]]
+0 reaches [1, 2, 3, 4, 5, 6]
+1 reaches [2, 3, 5]
+2 reaches [0, 3, 4, 5]
+3 reaches [0, 1, 2, 4, 5, 6]
+4 reaches [0, 1, 3]
+5 reaches [0, 2, 3, 4, 6]
+6 reaches []
+128 subsets checked; 0 kernels
+8 vertices; 3 colours. Cycles: [[0, 3], [0, 4], [0, 7, 5, 3], [1, 3], [2, 5, 3]]
+0 reaches [1, 2, 3, 4, 5, 6, 7]
+1 reaches [2, 3, 5]
+2 reaches [0, 3, 4, 5, 7]
+3 reaches [0, 1, 2, 4, 5, 6, 7]
+4 reaches [0, 1, 3]
+5 reaches [0, 2, 3, 4, 6, 7]
+6 reaches []
+7 reaches [0, 2, 3, 4, 5, 6]
+256 subsets checked; 0 kernels
+10 vertices; 3 colours. Cycles: [[0, 4, 9], [0, 5, 3], [0, 7, 3], [1, 8, 3], [2, 5, 3]]
+0 reaches [1, 2, 3, 4, 5, 6, 7, 8, 9]
+1 reaches [2, 3, 5, 8]
+2 reaches [0, 3, 4, 5, 7, 9]
+3 reaches [0, 1, 2, 4, 5, 6, 7, 8, 9]
+4 reaches [0, 1, 3, 7, 8, 9]
+5 reaches [0, 2, 3, 4, 6, 7, 9]
+6 reaches []
+7 reaches [0, 1, 3, 4, 5, 6, 8, 9]
+8 reaches [1, 2, 3, 5, 6]
+9 reaches [0, 1, 3, 4, 6, 7, 8]
+1024 subsets checked; 0 kernels
+2 colours: 2048 assignments, 0 cycle-valid, 0 counterexamples
+3 colours: 177147 assignments, 2592 cycle-valid, 0 counterexamples
+
+== drawing ==
+Planar drawing verified with integer arithmetic. 17 edges. Degrees [5, 2, 2, 6, 2, 4, 4, 3, 3, 3]
+
+== variable_tests ==
+Passed 15625 labelled three-vertex assignments. Absent or either of two arc colours at length 3 or 4.
+Opposite arcs | kernels before and after 2 2 | bipartite False | cycles (length, proper) [(7, True)] | vertices and arcs 12 12
+Acyclic triangle | kernels before and after 1 1 | bipartite False | cycles (length, proper) [] | vertices and arcs 15 15
+(0, 1, 2) | kernels before and after 3 3 | bipartite True | cycles (length, proper) [(10, True)] | vertices and arcs 17 17
+(0, 0, 0) | kernels before and after 0 0 | bipartite True | cycles (length, proper) [(10, False)] | vertices and arcs 17 17
+Ten-vertex seed | kernels before and after 0 0 | bipartite True | cycles (length, proper) [(12, True), (14, True), (16, True), (18, True), (20, True)] | vertices and arcs 152 159
+Ten-vertex seed | kernels before and after 0 0 | bipartite False | cycles (length, proper) [(11, True), (11, True), (12, True), (15, True), (17, True)] | vertices and arcs 124 131
+
+== parity ==
+15757 simple graph assignments agree with explicit subdivision (n=0..4, absent or lengths 1..4).
+36 opposite-arc pairs agree (lengths 1..6).
+Triangle 3,4,5 colours [0, 1, 1]
+These tests concern bipartiteness only. They do not verify kernel preservation.
+
+== short_tests ==
+Submitted | kernels before and after 0 0 | bipartite False | cycles (length, proper) [(14, True), (15, True), (16, True), (17, True), (18, True)] | vertices and arcs 152 159
+Corrected | kernels before and after 0 0 | bipartite False | cycles (length, proper) [(6, True), (7, True), (8, True), (9, True), (10, True)] | vertices and arcs 66 73
+Submitted | kernels before and after 0 0 | bipartite True | cycles (length, proper) [(14, True), (16, True), (18, True), (20, True), (22, True)] | vertices and arcs 172 179
+Corrected | kernels before and after 0 0 | bipartite True | cycles (length, proper) [(6, True), (8, True), (10, True), (12, True), (14, True)] | vertices and arcs 86 93
+Corrected | kernels before and after 0 0 | bipartite False | cycles (length, proper) [(3, True), (5, True), (6, True), (7, True), (8, True)] | vertices and arcs 44 51
+Corrected | kernels before and after 0 0 | bipartite True | cycles (length, proper) [(6, True), (6, True), (6, True), (6, True), (6, True)] | vertices and arcs 46 53
+Corrected | kernels before and after 0 0 | bipartite False | cycles (length, proper) [(9, True), (9, True), (9, True), (9, True), (9, True)] | vertices and arcs 80 87
+Corrected | kernels before and after 0 0 | bipartite True | cycles (length, proper) [(10, True), (10, True), (10, True), (10, True), (10, True)] | vertices and arcs 90 97
+Checked 8 assignments, including 2 submitted, the requested examples and boundary cases.
+
+== size_tests ==
+Order 04 05 07 18 25 30 31 32 49 53 56 73 76 83 86 90 96
+Qwen A | kernels before and after 0 0 | bipartite False | cycles (length, proper) [(6, True), (7, True), (8, True), (9, True), (10, True)] | vertices and arcs 52 59
+Total length 38 | excess above lower bound 2
+Qwen B | bits in order 0..9 0000100110 | parity checks 17 / 17
+Qwen B | kernels before and after 0 0 | bipartite True | cycles (length, proper) [(6, True), (8, True), (10, True), (12, True), (14, True)] | vertices and arcs 80 87
+Total length 52 | excess above lower bound 9
+Sharp A | kernels before and after 0 0 | bipartite False | cycles (length, proper) [(6, True), (7, True), (8, True), (9, True), (10, True)] | vertices and arcs 48 55
+Total length 36 | excess above lower bound 0
+Sharp B | bits in order 0..9 0001110111 | parity checks 17 / 17
+Sharp B | kernels before and after 0 0 | bipartite True | cycles (length, proper) [(6, True), (8, True), (10, True), (12, True), (14, True)] | vertices and arcs 62 69
+Total length 43 | excess above lower bound 0
+Changing 96 alone to 4 leaves even directed totals but destroys bipartiteness.
+
+== test_two_colour ==
+Alternating square: opposite vertices fail independence.
+Five vertices: induced-subgraph output [0, 2, 4] fails. Corrected output [2, 4]
+n = 0 : 1 eligible labelled graphs checked out of 1
+n = 1 : 1 eligible labelled graphs checked out of 1
+n = 2 : 9 eligible labelled graphs checked out of 9
+n = 3 : 361 eligible labelled graphs checked out of 729
+n = 4 : 63921 eligible labelled graphs checked out of 531441
+500 seeded tests on 5 to 12 vertices passed. All reachability rows matched simple-path DFS.
+
+== compare_article ==
+Example B cycles [((0, 1, 2, 3), (0, 0, 1, 1)), ((2, 4), (0, 1))]
+Proper paths [(0, 1), (1, 2), (1, 2, 3), (2, 3), (2, 4), (3, 0), (3, 0, 1), (4, 2)] kernel [0, 2]
+Label assignments including empty parts: 256 binary and 6561 ternary
+Passing nonempty partitions for Thm 2.1, Cor 2.3 and Cor 2.4 (all PCPs, any k): 0 0 0
+Example A cycles [((0, 1), (0, 1))]
+Proper paths [(0, 1), (1, 2), (1, 5), (1, 0), (2, 3), (3, 4), (5, 6), (6, 3)] kernel [0, 2, 4, 6]
+Label assignments including empty parts: 256 binary and 6561 ternary
+Passing nonempty partitions for Thm 2.1, Cor 2.3 and Cor 2.4 (all PCPs, any k): 0 0 0
+
+== sink_choice ==
+5 -> 6 colour 0 subsets 1024 kernels [{0, 6}, {4, 6}]
+5 -> 6 colour 1 subsets 1024 kernels [{4, 6}]
+5 -> 6 colour 2 subsets 1024 kernels []
+All 81 colourings of the four sink arcs. Multiplicities by kernel count Counter({1: 79, 2: 1, 0: 1})
+Length 4 copies 1 counts in colour order 0,1,2 [2, 1, 0]
+Length 4 copies 2 counts in colour order 0,1,2 [4, 2, 0]
+Length 4 copies 4 counts in colour order 0,1,2 [16, 8, 0]
+Length 6 copies 1 counts in colour order 0,1,2 [2, 1, 0]
+Length 6 copies 2 counts in colour order 0,1,2 [4, 2, 0]
+Length 6 copies 4 counts in colour order 0,1,2 [16, 8, 0]
+Length 10 copies 1 counts in colour order 0,1,2 [2, 1, 0]
+Length 10 copies 2 counts in colour order 0,1,2 [4, 2, 0]
+Length 10 copies 4 counts in colour order 0,1,2 [16, 8, 0]
+
+== exit_audit ==
+Five directed cycles, all properly coloured including the closing turn.
+81 assignments x 1024 subsets. Counts for zero, one and two kernels: 1, 79, 1.
+
+All supplementary checks passed.

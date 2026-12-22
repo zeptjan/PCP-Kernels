@@ -1,0 +1,6 @@
+name = "pcp-kernels"
+version = "1.2.0"
+defaultTargets = ["AllStages"]
+[[lean_lib]]
+name = "AllStages"
+roots = ["AllStages", "Results", "CorePCP", "Meaning", "Encode", "Sound", "Symmetry", "Certificates", "Family", "Stretch", "Cycles", "OtherRule", "Variable", "Five", "Short", "Size", "Selection", "Parity", "TwoColour", "Comparison", "ChainParity", "Applications", "PiReduction", "SinkChoice"]

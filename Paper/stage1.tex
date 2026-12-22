@@ -1,0 +1,115 @@
+\ttl{Seven vertices are necessary and sufficient}
+\textit{Three questions about kernels by properly coloured paths, with a computer-assisted lower bound and explicit constructions.}
+
+\call{\textbf{Theorem.} The smallest counterexample to Conjecture 1 of Bai, Fujita and Zhang has seven vertices. Three colours suffice on eight vertices. A single ten-vertex example uses three colours and has no directed two-cycle.}
+
+\sub{The question}
+Take a finite directed graph with no loops and at most one arc for each ordered pair of vertices. Opposite arcs are allowed. Give each arc one colour. A path visits no vertex twice. It is \emph{properly coloured} if consecutive arcs have different colours. On a directed cycle this includes the last and first arcs.
+
+Write $u\re v$ when a nonempty properly coloured path goes from $u$ to $v$. A \textbf{PCP-kernel} is a vertex set $S$ satisfying two conditions.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Independence.} No member of $S$ reaches another member.
+\item \textbf{Absorption.} Every vertex outside $S$ reaches a member of $S$.
+\end{itemize}
+
+Conjecture 1 of [1] asks whether a PCP-kernel always exists when every directed cycle is properly coloured. The seven-vertex graph in [4] shows the answer is no. We settle the three follow-up questions in [4] under the conventions above.
+
+\sub{The same obstruction works in all three graphs}
+\begin{minipage}{.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=.95,pt/.style={circle,draw=accent,thick,fill=fog,minimum size=8mm,font=\bfseries\sffamily},arr/.style={-{Stealth[length=2.6mm]},very thick,accent}]
+\node[pt] (1) at (0,2.25) {1};
+\node[pt] (2) at (1.45,0) {2};
+\node[pt] (4) at (-1.45,0) {4};
+\node[pt,draw=ink,fill=white] at (0,.76) {6};
+\draw[arr] (1)--(2);\draw[arr] (2)--(4);\draw[arr] (4)--(1);
+\end{tikzpicture}
+
+{\footnotesize\sffamily Reachability restricted to the four remaining vertices.}
+\end{minipage}\hfill
+\begin{minipage}{.59\linewidth}
+The sink 6 must be in $S$ because it cannot reach any other vertex. Every other vertex reaching 6 is therefore excluded. Only vertices $1,2,4$ remain eligible, and among those three the reach relation is exactly
+\[
+1\re 2,\qquad 2\re 4,\qquad 4\re 1.
+\]
+At most one can be selected. None reaches 6, and no single one can be reached by both of the others. So no kernel exists.
+\end{minipage}
+
+{\small\color{grey}The arrows above denote reachability in the full graph. Intermediate vertices may lie outside this set. Each arrow may stand for several original arcs.}
+\sub{Why a simple path matters}
+Take $A\to B$ and $B\to D$ in red, $B\to C$ in blue and $C\to B$ in green. The walk $A,B,C,B,D$ changes colour at every step. It can go around $B,C,B$ any positive number of times, giving exactly one walk of each even length from four onwards. Yet every such walk repeats $B$, and the only simple route $A,B,D$ uses red twice. Removing a repeated stretch may therefore destroy the colour condition. Stage 5 identifies a setting where that removal is safe.
+\vfill
+
+\newpage
+\ttl{The three constructions}
+The vertices of $G_n$ are $0,\ldots,n-1$. In the table, $ij$ denotes the arc $i\to j$. Every unlisted arc is absent. The first column of graphs reproduces [4, Definition 4].
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Colour & $G_7$ & $G_8$ & $G_{10}$ \\ \midrule
+0 & 03, 04, 32 & 03, 04, 32, 75 & 05, 18, 32, 73, 86, 90 \\
+1 & 31, 53 & 07, 31, 40, 53, 76 & 04, 07, 31, 53, 76 \\
+2 & 13, 25, 30, 56 & 13, 25, 30, 56 & 25, 30, 49, 83, 96, 56 \\
+3 & 05, 40 & --- & --- \\ \bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Construction.} For $G_8$, split $05$ through 7, add $76$, and recolour $40$. For $G_{10}$, start again from $G_7$ and split $03,13,40$ through $7,8,9$ respectively. Connect each new vertex to 6 and use the colours shown above. Each new vertex reaches 6, but its incoming arc and its exit to 6 have the same colour. A proper path arriving there cannot take that exit.
+
+\sub{Every cycle is properly coloured}
+A string lists the vertices in cyclic order, with the return to the first implicit. The following list is complete up to rotation.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lll@{}}\toprule
+Graph & Cycles avoiding 3 & Cycles through 3 \\ \midrule
+$G_7$ & 04 & 03, 13, 053, 253 \\
+$G_8$ & 04 & 03, 13, 0753, 253 \\
+$G_{10}$ & 049 & 073, 183, 053, 253 \\ \bottomrule
+\end{tabular*}
+\end{center}
+To check the list, discard the sink. Without 3 only the cycle containing 0 and 4 survives. From 3 a cycle must travel first to 0, 1 or 2. Following each choice up to its first return, without repeating a vertex, gives the four entries in the last column. The arc table verifies all colour changes, including at the closing turn. In particular, $G_{10}$ has no two-cycle.
+
+\sub{Why the reachability triangle is exact}
+These are all maximal proper simple paths starting at each remaining candidate. Every shorter path is a prefix of one listed here.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llll@{}}\toprule
+Start & $G_7$ & $G_8$ & $G_{10}$ \\ \midrule
+1 & 1325 & 1325 & 18325 \\
+2 & 25304 & 25304, 25307 & 253049, 25307 \\
+4 & 4031 & 4031 & 4907318 \\ \bottomrule
+\end{tabular*}
+\end{center}
+For example, in $G_{10}$ the path $183$ cannot continue to 0 because $83$ and $30$ both have colour 2. Returning to 1 repeats a vertex. This leaves $18325$, where $56$ repeats the previous colour and $53$ revisits 3. The other rows follow by the same test.
+
+Every vertex outside $\{1,2,4,6\}$ reaches 6. For $G_7$ and $G_{10}$ use $3056$ and its suffixes. For $G_8$ use $30756$ and its suffixes. Any remaining new vertex has a direct arc to 6. The preceding obstruction proves the three claims of nonexistence.\hfill$\square$
+\newpage
+\ttl{Why six vertices cannot suffice}
+\textbf{Claim.} Every graph on at most six vertices whose cycles are properly coloured has a PCP-kernel, regardless of its number of colours.
+
+\textbf{Proof.} The empty graph has the empty kernel. For $1\le n\le6$, suppose a counterexample exists. We give a Boolean formula $F_n$ that must then be satisfiable. Lean checks both this implication and a certificate that $F_n$ is unsatisfiable.
+
+\sub{1. Encode arcs and local colour comparisons}
+Let $E_{ij}$ mean that the arc $ij$ exists. Let $B_{ijk}$ mean that $ij$ and $jk$ have equal colours. In the assignment induced by a graph, extend the comparison to absent arcs by giving all missing arcs the same special symbol. For fixed $j$ impose
+\[
+ B_{ajc}\land B_{bjc}\land B_{bjd}\quad\Longrightarrow\quad B_{ajd}.
+\]
+Three equalities force the fourth by transitivity. This local condition need not capture all constraints on a global colouring. The direction needed here is that every genuine counterexample obeys it. No palette bound is imposed.
+
+\sub{2. Encode cycles and proper paths}
+Enumerate every list of distinct vertices of length at most $n$. For each list of at least two vertices that closes to a directed cycle, forbid equal colours on the turn at the second vertex. Every cyclic rotation occurs, so every turn is checked. On a two-cycle this compares opposite arcs.
+
+For a list $p$, define $P_p$ as the conjunction of its consecutive arc bits and the negations of its consecutive equality bits. For $i\ne j$, let $R_{ij}$ be the disjunction of $P_p$ over lists starting at $i$ and ending at $j$. Put $R_{ii}=0$. The list characterisation in \code{Meaning.lean} proves that no simple path is lost to the length limit.
+
+\sub{3. Require every proposed kernel to fail}
+For every subset $S$ and vertex $i$, let $M_{i,S}=\bigwedge_{j\in S}\neg R_{ij}$. The exact kernel condition is $i\in S\iff M_{i,S}$ for every $i$. For each $S$ the formula therefore requires at least one mismatch. This includes the empty set.
+
+\sub{4. Remove redundant labellings and check the certificates}
+Among counterexamples choose one with least row-major adjacency string, treating a present arc as bit zero. Swapping two labels preserves paths, cycles and kernels. No such swap can lower the string. Thus the extra comparison clauses preserve at least one solution if any exists. Lean proves this argument in \code{Symmetry.lean}.
+
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Vertices & 1&2&3&4&5&6\\ \midrule
+Variables & 5&29&100&281&796&2,893\\
+Clauses & 8&49&303&1,369&5,643&27,413\\
+LRAT outcome & UNSAT&UNSAT&UNSAT&UNSAT&UNSAT&UNSAT\\ \bottomrule
+\end{tabular*}
+\end{center}
+Lean checks the inverse variable numbering and the LRAT derivation of a contradiction from each formula using \code{LRAT.check\_sound}. This excludes all six orders. Together with $G_7$, this proves the minimum is exactly seven.\hfill$\square$

@@ -1,0 +1,102 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+ℹ [2/26] Built ChainParity (3.1s)
+info: ChainParity.lean:30:0: 'ChainParity.start' depends on axioms: [propext, Quot.sound]
+info: ChainParity.lean:31:0: 'ChainParity.alternating' depends on axioms: [propext, Quot.sound]
+info: ChainParity.lean:32:0: 'ChainParity.finish' depends on axioms: [propext, Quot.sound]
+info: ChainParity.lean:33:0: 'ChainParity.last_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ChainParity.lean:34:0: 'ChainParity.single_edge_no_interior' depends on axioms: [propext, Quot.sound]
+✔ [3/26] Built CorePCP (3.7s)
+✔ [4/26] Built Selection (882ms)
+✔ [5/26] Built Meaning (857ms)
+✔ [6/26] Built Encode (1.5s)
+✔ [7/26] Built Sound (1.8s)
+✔ [8/26] Built Symmetry (2.0s)
+✔ [9/26] Built Stretch (9.1s)
+ℹ [10/26] Built OtherRule (2.2s)
+info: OtherRule.lean:34:0: 'Stretch.rotating_kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OtherRule.lean:35:0: 'Stretch.rotating_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [11/26] Built Certificates (6.2s)
+✔ [12/26] Built Cycles (4.2s)
+ℹ [13/26] Built Variable (8.8s)
+info: Variable.lean:496:0: 'Stretch.Variable.reach_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Variable.lean:497:0: 'Stretch.Variable.kernel_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Variable.lean:498:0: 'Stretch.Variable.kernel_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Variable.lean:499:0: 'Stretch.Variable.good_transfer' depends on axioms: [propext, Quot.sound]
+info: Variable.lean:500:0: 'Stretch.Variable.cycle_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Variable.lean:501:0: 'Stretch.Variable.bipartite_iff' depends on axioms: [propext, Quot.sound]
+info: Variable.lean:502:0: 'Stretch.Variable.plan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Variable.lean:503:0: 'Stretch.Variable.palette_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [14/26] Built Results (10s)
+info: Results.lean:69:0: 'PCP.small_has_kernel' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+info: Results.lean:70:0: 'PCP.minimum_seven' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+info: Results.lean:71:0: 'PCP.three_without_digons' depends on axioms: [propext, Quot.sound]
+info: Results.lean:72:0: 'PCP.three_on_eight' depends on axioms: [propext, Quot.sound]
+ℹ [15/26] Built Family (10s)
+info: Family.lean:241:0: 'Stretch.reach_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Family.lean:242:0: 'Stretch.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Family.lean:243:0: 'Stretch.kernel_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Family.lean:244:0: 'Stretch.cycle_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Family.lean:245:0: 'Stretch.good_transfer' depends on axioms: [propext, Quot.sound]
+info: Family.lean:246:0: 'Stretch.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Family.lean:247:0: 'Stretch.arbitrarily_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [16/26] Built Parity (2.9s)
+ℹ [17/26] Built TwoColour (1.5s)
+info: TwoColour.lean:224:0: 'Selection.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoColour.lean:225:0: 'Stretch.Boundary.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoColour.lean:226:0: 'Stretch.Boundary.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoColour.lean:227:0: 'Stretch.Boundary.mono_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoColour.lean:228:0: 'Stretch.Boundary.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoColour.lean:229:0: 'Stretch.Boundary.local_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoColour.lean:230:0: 'Stretch.Boundary.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoColour.lean:231:0: 'Stretch.Boundary.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoColour.lean:232:0: 'Stretch.Boundary.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18/26] Built Five (5.2s)
+info: Five.lean:173:0: 'Stretch.Variable.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Five.lean:174:0: 'Stretch.Variable.prescribed_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19/26] Built PiReduction (843ms)
+info: PiReduction.lean:89:0: 'Stretch.PiReduction.local_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PiReduction.lean:90:0: 'Stretch.PiReduction.lift_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PiReduction.lean:91:0: 'Stretch.PiReduction.via_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [20/26] Built Short (19s)
+info: Short.lean:282:0: 'Stretch.Variable.seed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short.lean:283:0: 'Stretch.Variable.exact_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short.lean:284:0: 'Stretch.Variable.flexible_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short.lean:285:0: 'Stretch.Variable.strict_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Short.lean:286:0: 'Stretch.Variable.requested' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [21/26] Built Applications (2.3s)
+info: Applications.lean:61:0: 'Stretch.Applications.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Applications.lean:62:0: 'Stretch.Applications.two_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Applications.lean:85:0: 'Stretch.good_iff' depends on axioms: [propext, Quot.sound]
+info: Applications.lean:108:0: 'Stretch.Variable.good_iff' depends on axioms: [propext, Quot.sound]
+info: Applications.lean:135:0: 'Stretch.Applications.red_required' depends on axioms: [propext, Quot.sound]
+info: Applications.lean:158:0: 'Stretch.Applications.binary_word' depends on axioms: [propext, Quot.sound]
+ℹ [22/26] Built Comparison (4.7s)
+info: Comparison.lean:113:0: 'Stretch.Comparison.obstruction' does not depend on any axioms
+info: Comparison.lean:114:0: 'Stretch.Comparison.exampleA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Comparison.lean:115:0: 'Stretch.Comparison.exampleB' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [23/26] Built Size (3.9s)
+info: Size.lean:276:0: 'Stretch.Variable.MinSize.both_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Size.lean:277:0: 'Stretch.Variable.MinSize.size_identity' depends on axioms: [propext, Quot.sound]
+info: Size.lean:278:0: 'Stretch.Variable.MinSize.mixed_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Size.lean:279:0: 'Stretch.Variable.MinSize.even_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Size.lean:280:0: 'Stretch.Variable.MinSize.optimalA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Size.lean:281:0: 'Stretch.Variable.MinSize.optimalB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Size.lean:282:0: 'Stretch.Variable.MinSize.submittedA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Size.lean:283:0: 'Stretch.Variable.MinSize.submittedB' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [24/26] Built SinkChoice (13s)
+info: SinkChoice.lean:292:0: 'Stretch.SinkChoice.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SinkChoice.lean:293:0: 'Stretch.SinkChoice.obstruction' does not depend on any axioms
+info: SinkChoice.lean:294:0: 'Stretch.SinkChoice.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SinkChoice.lean:295:0: 'Stretch.SinkChoice.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SinkChoice.lean:296:0: 'Stretch.SinkChoice.different' depends on axioms: [propext]
+info: SinkChoice.lean:297:0: 'Stretch.SinkChoice.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SinkChoice.lean:298:0: 'Stretch.SinkChoice.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [25/26] Built AllStages (341ms)
+Build completed successfully (26 jobs).
+Writing fresh formulas and certificates to <temporary directory>/proofs
+Order 1 matches.
+Order 2 matches.
+Order 3 matches.
+Order 4 matches.
+Order 5 matches.
+Order 6 matches.

@@ -1,0 +1,56 @@
+\ttl{Independent lengths for each arc}
+\call{\textbf{Transfer theorem.} Give each arc its own length. With three colours available the possible lengths are one and every integer at least three. Under the construction below, old reachability is preserved and $K\mapsto K\cup S$ is a bijection on kernels.}
+\sub{Construction}
+For each arc $e:u\to v$ of colour $c$, choose a positive length $L_e$ and a word of $L_e$ colours. Both ends of the word must equal $c$ and consecutive letters must differ. Replace the arc by a chain with this word, using fresh internal vertices. Give every internal vertex a fresh sink and an outgoing exit to it matching the colour of the incoming arc. Write $S$ for all new sinks.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}clcc@{}}\toprule
+Length & Word for original colour $c$ & New interiors & New sinks\\\midrule
+1 & $\textcolor{clrA}{c}$ &0&0\\
+2 & $\textcolor{clrA}{c,c}$ \enspace (forbidden)&---&---\\
+3 & $\textcolor{clrA}{c},\textcolor{clrB}{d},\textcolor{clrA}{c}$ &2&2\\
+4 & $\textcolor{clrA}{c},\textcolor{clrB}{d},\textcolor{clrC}{f},\textcolor{clrA}{c}$ &3&3\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\textbf{Paths.} A path between old vertices must complete every chain it enters. Its only other choice ends at a sink. Contracting chains retains exactly the original turns and cannot repeat an old vertex. Expanding a simple proper path also preserves simplicity because chain interiors are private. The end colours preserve each old turn. Hence proper reachability among old vertices is the same in both graphs.
+
+\textbf{Kernels.} Every new sink must be selected because it cannot reach anyone. Its parent must be excluded because it reaches the sink directly. No old vertex can reach a new sink properly, since the final two arcs would have equal colours. Restriction to old vertices therefore preserves independence and absorption. Conversely, adding $S$ to any old kernel preserves independence, absorbs old nonmembers as before and absorbs each new parent at its own sink. These operations are inverses. In particular, kernel counts are unchanged, and each size increases by $\sum_e(L_e-1)$.
+
+\textbf{Cycles.} No cycle uses a sink. Rotate a cycle to start at an old vertex and contract its whole chains. Conversely expand each original cycle. Proper colouring is preserved in both directions, including the closing turn, and the new length is $\sum_{e\in C}L_e$.
+
+\call{\textbf{Admissible lengths.} Length one is the identity and needs no sinks. Length two forces $c,c$. With two available colours, alternation returns to $c$ exactly at odd lengths. For odd lengths above one, repeat $d,c$ after $c$. With three distinct colours $c,d,f$, for even lengths at least four start with $c,d,f,c$ and append $d,c$ as needed.}
+\newpage
+\ttl{When is the expansion bipartite?}
+\sub{A graph with no directed cycle can still fail the test}
+\begin{minipage}{.36\linewidth}
+\centering
+\begin{tikzpicture}[pt/.style={circle,draw=accent,thick,fill=fog,minimum size=8mm},arr/.style={-{Stealth[length=2.6mm]},very thick,ink}]
+\node[pt] (a) at (0,0) {$A$};
+\node[pt] (b) at (1.9,2.2) {$B$};
+\node[pt] (c) at (3.8,0) {$C$};
+\draw[arr] (a)--node[above left] {$3$} (b);
+\draw[arr] (b)--node[above right] {$3$} (c);
+\draw[arr] (a)--node[below] {$3$} (c);
+\end{tikzpicture}
+
+{\footnotesize\color{grey}Labels are replacement lengths.}
+\end{minipage}\hfill
+\begin{minipage}{.59\linewidth}
+All arrows go forward in the order $A,B,C$. Checking just the directed cycles finds no obstruction. Ignoring directions, the three chains form a 9-cycle. This odd cycle prevents a bipartition. Adding private leaves cannot repair it.
+\end{minipage}
+
+\textbf{Parity criterion.} Assign bits to old vertices with $b(u)\oplus b(v)= L_e\bmod 2$ for every arc. Necessity follows by alternating along each chain. Sufficiency follows by extending the bits alternately and placing each sink opposite its parent. Equivalently, every cycle of the underlying \emph{undirected multigraph} must have even total length. Keep opposite arcs as separate edges. Choose one root bit per component and propagate along a spanning forest. Each non-tree edge closes a cycle, so the parity assumption makes its constraint agree with the tree path. Opposite arcs with lengths 3 and 4 produce a 7-cycle and conflicting constraints.
+
+\sub{What the lengths cannot tell us}
+A directed triangle with three distinct colours has three singleton kernels. With one colour it has none, since only one-step paths are proper. Thus the lengths $3,3,4$ alone do not determine the answer. Likewise, if $a\to b$ and $b\to c$ have the same colour, adding $a\to c$ changes proper reachability from $a$ to $c$. Subdividing a fixed graph preserves reachability. Adding a new arc changes the input.
+
+\sub{Counting the exits as well as the chains}
+For $n$ old vertices, $m$ arcs and $t=\sum_e(L_e-1)$, there are $t$ internal vertices, $t$ sinks, $m+t$ chain arcs and $t$ exits. Thus
+\[
+ |V'|=n+2t,\qquad |E'|=m+2t,\qquad
+ \frac{2|E'|}{|V'|}=2+\frac{2(m-n)}{n+2t}.
+\]
+For fixed $D$ with at least one arc the average total degree tends to two as $t$ grows. This is a written count. Planarity is also preserved by subdividing embedded edges and adding leaves. Opposite arcs can use parallel curves.
+
+\textbf{Other transition rules.} For the same proof, allow every adjacent pair in the word and forbid each incoming colour followed by itself at an exit. Merely changing colour does not guarantee permission. For the rule $0\to1\to2\to0$ the word must have length $1\bmod 3$ to return to its starting colour.
